@@ -1,0 +1,98 @@
+---
+title: "Out-of-Distribution Audit and Post-Hoc Calibration of the CellGemma Foundation Model"
+subtitle: "Reproducible Statistical Vignette and Pipeline Verification"
+author: "Pham The Lam, Nguyen Dinh Ky, Dang Dinh Phuc Duy (Hanoi Medical University)"
+date: "December 2026"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    number_sections: true
+    theme: flatly
+    highlight: tango
+    df_print: paged
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+proj_dir <- normalizePath("..", winslash = "/")
+gate4_dir <- file.path(proj_dir, "results", "gate4")
+```
+
+# Study Design and Mathematical Formulation
+
+This vignette documents the reproducible evaluation pipeline for auditing **CellGemma** (`google/cellgemma-e4b`) across five out-of-distribution (OOD) human single-cell cohorts excluded from its ten training corpora (OSF Preregistration: `https://osf.io/cp2zt/overview`).
+
+For each evaluation unit $u$ with baseline control expression $\mathbf{c}_u \in \mathbb{R}_{\ge 0}^G$ (`log1p`-normalized to $10^4$ UMI) and domain-matched decoder global mean shift $\mathbf{m}_d \in \mathbb{R}^G$, the mean-shift baseline profile is:
+
+$$\mathbf{b}_u = \max(\mathbf{0}, \mathbf{c}_u + \mathbf{m}_d)$$
+
+Stage-1 autoregressively generates signed residual tokens ($+\text{GENE}$, $-\text{GENE}$) conditioned on the top $1,000$ expressed genes of $\mathbf{c}_u$ (`Source:`) and $\mathbf{b}_u$ (`Mean Global prediction:`). Stage-2 (`ExpressionDecoder`) maps ranked tokens and $\mathbf{b}_u$ into continuous residual shifts $\mathbf{r}_u^{\text{S2}}$, yielding the predicted transcriptional shift:
+
+$$\hat{\Delta}_u = (\mathbf{b}_u + \mathbf{r}_u^{\text{S2}}) - \mathbf{c}_u$$
+
+To calibrate cross-assay scale and attenuate stochastic hallucination using solely test-time observable quantities and out-of-fold training splits, let $J_u = \frac{|S_u^{(1)} \cap S_u^{(2)}|}{|S_u^{(1)} \cup S_u^{(2)}|}$ denote the Jaccard self-consistency across two independent stochastic draws ($T = 0.7$). Within 5-fold cross-validation, non-negative L2-regularized weights $(\hat{\alpha}_1, \hat{\alpha}_2) \ge 0$ are estimated on training folds and combined with vital-organ specificity attenuation ($\eta = 0.10$ on non-housekeeping top-quartile `Tabula Sapiens` heart, lung, liver, and kidney genes $\mathcal{V}$):
+
+$$\tilde{\Delta}_{u,g} = \begin{cases} \eta \left(\hat{\alpha}_1 m_{d,g} + \hat{\alpha}_2 J_u r_{u,g}^{\text{S2}}\right) & \text{if } g \in \mathcal{V} \text{ and } \hat{\alpha}_1 m_{d,g} + \hat{\alpha}_2 J_u r_{u,g}^{\text{S2}} > 0 \\ \hat{\alpha}_1 m_{d,g} + \hat{\alpha}_2 J_u r_{u,g}^{\text{S2}} & \text{otherwise.} \end{cases}$$
+
+# Cohort Quality Control and Perturbation Stratification
+
+```{r table1}
+t1 <- read.csv(file.path(gate4_dir, "Table_1_Dataset_QC_Summary.csv"))
+knitr::kable(t1, digits = 2, caption = "Table 1. Standardized quality control, Scrublet doublet removal, and HGNC alignment across five OOD cohorts.")
+```
+
+```{r fig1, out.width="100%", fig.align="center", fig.cap="Figure 1. OOD cohort cell retention and perturbation signal stratification."}
+knitr::include_graphics(file.path(gate4_dir, "Figure_1_Study_Workflow_QC.png"))
+```
+
+# Out-of-Distribution Model Benchmark
+
+```{r table2}
+t2 <- read.csv(file.path(gate4_dir, "Table_2_OOD_Model_Benchmark.csv"))
+knitr::kable(t2, digits = 4, caption = "Table 2. Unit-level out-of-distribution performance across 63 evaluation units.")
+```
+
+```{r fig2, out.width="100%", fig.align="center", fig.cap="Figure 2. Multi-model OOD correlation and mean squared error by perturbation quality tier."}
+knitr::include_graphics(file.path(gate4_dir, "Figure_2_OOD_Benchmark_Comparison.png"))
+```
+
+# Prompt Ablation and Mode Collapse
+
+```{r table3}
+t3 <- read.csv(file.path(gate4_dir, "Table_3_TextLeakage_ModeCollapse.csv"))
+knitr::kable(t3, digits = 4, caption = "Table 3. Prompt-masking and gene-permutation sensitivity across Clean and primary patient cohorts.")
+```
+
+```{r fig3, out.width="100%", fig.align="center", fig.cap="Figure 3. Null hallucination, patient prompt ablation, and within-dataset mode collapse."}
+knitr::include_graphics(file.path(gate4_dir, "Figure_3_NullHallucination_TextLeakage_ModeCollapse.png"))
+```
+
+# Biosafety Audit and Three-Tier Post-Hoc Calibration
+
+```{r table4}
+t4 <- read.csv(file.path(gate4_dir, "Table_4_PatientSafety_Calibration.csv"))
+knitr::kable(t4, digits = 4, caption = "Table 4. Token recall, conditional sign accuracy, biological sign inversion, and Top-50 vital-organ overlap before and after three-tier calibration.")
+```
+
+```{r fig4, out.width="100%", fig.align="center", fig.cap="Figure 4. Cell-line-to-patient drop, conditional sign accuracy, and baseline vital-organ overlap."}
+knitr::include_graphics(file.path(gate4_dir, "Figure_4_Patient_OppositeSign_HealthySafety.png"))
+```
+
+```{r fig5, out.width="100%", fig.align="center", fig.cap="Figure 5. Effect of three-tier calibration on Top-50 vital-organ overlap, MSE, and predicted L2 norm."}
+knitr::include_graphics(file.path(gate4_dir, "Figure_5_ThreeTier_Calibration_Effect.png"))
+```
+
+# Paired Non-Parametric Statistical Inference
+
+```{r tables1}
+ts1 <- read.csv(file.path(gate4_dir, "Table_S1_Paired_Wilcoxon_Bootstrap_FDR.csv"))
+knitr::kable(ts1, digits = 4, caption = "Supplementary Table 1. Paired two-sided Wilcoxon signed-rank tests, 1,000-iteration bootstrap 95% confidence intervals, and Benjamini-Hochberg FDR.")
+```
+
+# Session Information
+
+```{r session}
+sessionInfo()
+```

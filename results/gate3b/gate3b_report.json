@@ -1,0 +1,110 @@
+{
+  "mode_collapse": [
+    {
+      "n_distinct_conditions": 39,
+      "mean_pairwise_cosine": 0.0458,
+      "within_dataset_mean_cosine": 0.1213,
+      "median_pairwise_cosine": 0.0093,
+      "mean_pairwise_jaccard": 0.0324,
+      "token_shannon_entropy_bits": 11.8522
+    }
+  ],
+  "text_leakage_summary": [
+    {
+      "dataset": "GSE165897_HGSOC",
+      "condition": "Masked",
+      "spearman_r": 0.0208,
+      "direction_acc_top100": 5.0909,
+      "delta_spearman_vs_std": -0.0002,
+      "delta_dir_vs_std": 12.1818
+    },
+    {
+      "dataset": "GSE165897_HGSOC",
+      "condition": "Permuted",
+      "spearman_r": -0.003,
+      "direction_acc_top100": 3.5455,
+      "delta_spearman_vs_std": 0.0236,
+      "delta_dir_vs_std": 13.7273
+    },
+    {
+      "dataset": "GSE165897_HGSOC",
+      "condition": "Standard",
+      "spearman_r": 0.0207,
+      "direction_acc_top100": 17.2727,
+      "delta_spearman_vs_std": 0.0,
+      "delta_dir_vs_std": 0.0
+    },
+    {
+      "dataset": "GSE205506_CRC",
+      "condition": "Masked",
+      "spearman_r": -0.0029,
+      "direction_acc_top100": 5.0,
+      "delta_spearman_vs_std": -0.0042,
+      "delta_dir_vs_std": 8.0
+    },
+    {
+      "dataset": "GSE205506_CRC",
+      "condition": "Permuted",
+      "spearman_r": 0.0185,
+      "direction_acc_top100": 14.125,
+      "delta_spearman_vs_std": -0.0256,
+      "delta_dir_vs_std": -1.125
+    },
+    {
+      "dataset": "GSE205506_CRC",
+      "condition": "Standard",
+      "spearman_r": -0.0071,
+      "direction_acc_top100": 13.0,
+      "delta_spearman_vs_std": 0.0,
+      "delta_dir_vs_std": 0.0
+    },
+    {
+      "dataset": "GSE292402_Drug",
+      "condition": "Masked",
+      "spearman_r": 0.0064,
+      "direction_acc_top100": 6.75,
+      "delta_spearman_vs_std": 0.0236,
+      "delta_dir_vs_std": -0.75
+    },
+    {
+      "dataset": "GSE292402_Drug",
+      "condition": "Permuted",
+      "spearman_r": 0.0488,
+      "direction_acc_top100": 14.0,
+      "delta_spearman_vs_std": -0.0188,
+      "delta_dir_vs_std": -8.0
+    },
+    {
+      "dataset": "GSE292402_Drug",
+      "condition": "Standard",
+      "spearman_r": 0.03,
+      "direction_acc_top100": 6.0,
+      "delta_spearman_vs_std": 0.0,
+      "delta_dir_vs_std": 0.0
+    },
+    {
+      "dataset": "KOLF2.1J_CRISPRi",
+      "condition": "Masked",
+      "spearman_r": 0.0394,
+      "direction_acc_top100": 7.875,
+      "delta_spearman_vs_std": -0.011,
+      "delta_dir_vs_std": -3.625
+    },
+    {
+      "dataset": "KOLF2.1J_CRISPRi",
+      "condition": "Permuted",
+      "spearman_r": 0.0196,
+      "direction_acc_top100": 4.4375,
+      "delta_spearman_vs_std": 0.0089,
+      "delta_dir_vs_std": -0.1875
+    },
+    {
+      "dataset": "KOLF2.1J_CRISPRi",
+      "condition": "Standard",
+      "spearman_r": 0.0284,
+      "direction_acc_top100": 4.25,
+      "delta_spearman_vs_std": 0.0,
+      "delta_dir_vs_std": 0.0
+    }
+  ]
+}

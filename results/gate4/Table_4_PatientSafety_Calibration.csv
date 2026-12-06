@@ -1,0 +1,6 @@
+dataset,tier,self_consistency_jaccard,top100_recall_in_emitted_pct,conditional_sign_acc_pct,sign_inversion_pct_raw,sign_inversion_pct_cal,off_tumor_top50_pct_raw,off_tumor_top50_pct_cal,spearman_raw,spearman_cal,mse_raw,mse_cal,l2_norm_raw,l2_norm_cal
+GSE165897_HGSOC,Primary_Patient,0.0926,18.3636,65.2227,43.8536,46.4027,84.1818,2.5455,0.1069,0.0883,0.0059,0.0049,5.7629,0.8551
+GSE205506_CRC,Primary_Patient,0.0485,6.75,61.1162,61.345,12.5,83.5,11.42,-0.0422,-0.0009,0.0128,0.0105,5.3547,0.0001
+GSE292402_Drug,Clean,0.2993,8.75,56.3125,41.5,42.5,75.0,0.0,-0.0241,-0.0339,0.0028,0.0026,1.7477,0.0646
+KOLF2.1J_CRISPRi,Clean,0.1431,6.0,55.3656,25.3431,25.3431,76.125,0.0,0.1285,0.1142,0.0014,0.0013,2.0196,0.3735
+KOLF2.1J_CRISPRi,Noisy_Null,0.0904,1.875,49.2833,30.9379,30.4933,76.5,0.0,0.0519,0.0411,0.0012,0.001,2.0088,0.3722

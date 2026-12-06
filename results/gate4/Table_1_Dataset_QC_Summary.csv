@@ -1,0 +1,6 @@
+dataset,n_cells_raw,n_cells_after_qc,n_doublets_removed,n_cells_final,n_genes_hgnc,n_genes_in_cellgemma_vocab,median_umi_final,median_genes_final
+KOLF2.1J_CRISPRi_Chromatin,16723,16723,8,16715,23001,18679,976536.75,6142.0
+GSE292402,100165,97706,47,97659,24103,19445,8207.0,2903.0
+GSE165897_HGSOC,51786,51059,45,51014,23158,17451,3985.0,1263.0
+GSE205506_CRC,324020,55797,234,55563,23457,19492,3339.0,1205.0
+Tabula_Sapiens_Healthy,10000,4608,42,4566,42307,19725,10255.0,3139.0

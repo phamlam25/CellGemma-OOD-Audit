@@ -1,0 +1,16 @@
+# Raw data, large single-cell binaries, and Kaggle logs (never commit)
+data/raw/
+*.h5ad
+*.h5
+*.rds
+*.tar
+*.tar.gz
+*.tsv.gz
+*.pkl
+*.npz
+*.log
+_tmp*/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
