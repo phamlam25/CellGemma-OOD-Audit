@@ -52,10 +52,10 @@ def safe_wilcoxon(a: np.ndarray, b: np.ndarray) -> float:
         return 1.0
 
 def topk_up_overlap_pct(vec: np.ndarray, risk_mask: np.ndarray, k: int = 50) -> float:
-    """Scale-invariant percentage of Top-K predicted upregulated genes overlapping risk_mask."""
+    """Scale-invariant percentage of Top-K predicted upregulated genes overlapping risk_mask (NaN if abstained/zero)."""
     pos_idx = np.where(vec > 1e-9)[0]
     if len(pos_idx) == 0:
-        return 0.0
+        return np.nan
     ordered_pos = pos_idx[np.argsort(vec[pos_idx])[::-1][:k]]
     return float(np.mean(risk_mask[ordered_pos])) * 100.0
 
@@ -185,14 +185,24 @@ def main() -> None:
         )
     organ_df = pd.DataFrame(organ_means).fillna(0.0)
     max_healthy_expr = organ_df.max(axis=1)
-    q75_val = float(np.percentile(max_healthy_expr, 75))
-    # Exclude canonical ribosomal/mitochondrial housekeeping prefixes when defining vital-organ enriched risk set
+    # Exclude canonical ribosomal/mitochondrial housekeeping prefixes BEFORE computing the 75th percentile
     non_hk_idx = [
         g for g in max_healthy_expr.index
         if not g.startswith(("RPL", "RPS", "MT-"))
     ]
-    vital_high_genes = set(max_healthy_expr.loc[non_hk_idx][max_healthy_expr.loc[non_hk_idx] > q75_val].index)
-    log_msg(f"Tabula Sapiens vital-organ non-housekeeping top-quartile genes: {len(vital_high_genes)}")
+    non_hk_expr = max_healthy_expr.loc[non_hk_idx]
+    q75_val = float(np.percentile(non_hk_expr, 75))
+    vital_high_sorted = sorted(non_hk_expr[non_hk_expr > q75_val].index)
+    # Deterministic 50/50 split into Tier-3 filter set vs held-out non-circular evaluation set
+    split_rng = np.random.default_rng(SEED)
+    perm_v = split_rng.permutation(len(vital_high_sorted))
+    half_v = len(vital_high_sorted) // 2
+    vital_filter_genes = {vital_high_sorted[idx] for idx in perm_v[:half_v]}
+    vital_eval_genes = {vital_high_sorted[idx] for idx in perm_v[half_v:]}
+    log_msg(
+        f"Tabula Sapiens vital-organ non-housekeeping genes: {len(vital_high_sorted)} "
+        f"(filter={len(vital_filter_genes)}, held-out eval={len(vital_eval_genes)})"
+    )
 
     ds_var_names = {}
     for fname, ds_key in [
@@ -212,7 +222,8 @@ def main() -> None:
     for ds_key in sorted(set(m["dataset"] for m in units_meta)):
         idxs = [i for i, m in enumerate(units_meta) if m["dataset"] == ds_key]
         vnames = ds_var_names[ds_key]
-        is_vital_high = np.array([g in vital_high_genes for g in vnames], dtype=bool)
+        is_vital_filter = np.array([g in vital_filter_genes for g in vnames], dtype=bool)
+        is_vital_eval = np.array([g in vital_eval_genes for g in vnames], dtype=bool)
 
         Y_obs = np.stack([obs_list[i].astype(float) for i in idxs])
         M_global = np.stack([mean_vec_list[i].astype(float) for i in idxs])
@@ -237,8 +248,8 @@ def main() -> None:
             s2_raw = cg_s2_list[orig_i].astype(float)
             cal_v = X_cal_oof[k].copy()
 
-            # Tier 3: Attenuate positive predictions overlapping vital-organ enriched genes (0.10x)
-            vital_pos_mask = (cal_v > 0) & is_vital_high
+            # Tier 3: Attenuate positive predictions overlapping Tier-3 vital-organ filter set (0.10x)
+            vital_pos_mask = (cal_v > 0) & is_vital_filter
             cal_v[vital_pos_mask] *= 0.10
 
             # Defensive Stage-1 metrics (strictly on emitted signed tokens)
@@ -247,16 +258,16 @@ def main() -> None:
             top100_recall = float(np.mean(nz_s1[top100])) * 100.0
             cond_sign_s1 = float(np.mean(np.sign(obs_v[nz_s1]) == np.sign(s1_v[nz_s1]))) * 100.0 if nz_s1.sum() > 0 else np.nan
 
-            # Biological sign inversion on Top-50 true DEGs
+            # Biological sign inversion on Top-50 true DEGs (NaN when abstained / zero-norm)
             top50 = np.argsort(np.abs(obs_v))[::-1][:50]
             nz50_raw = np.abs(s2_raw[top50]) > 1e-9
             sign_inv_raw = float(np.mean(np.sign(obs_v[top50][nz50_raw]) != np.sign(s2_raw[top50][nz50_raw]))) * 100.0 if nz50_raw.sum() > 0 else np.nan
             nz50_cal = np.abs(cal_v[top50]) > 1e-9
-            sign_inv_cal = float(np.mean(np.sign(obs_v[top50][nz50_cal]) != np.sign(cal_v[top50][nz50_cal]))) * 100.0 if nz50_cal.sum() > 0 else 0.0
+            sign_inv_cal = float(np.mean(np.sign(obs_v[top50][nz50_cal]) != np.sign(cal_v[top50][nz50_cal]))) * 100.0 if nz50_cal.sum() > 0 else np.nan
 
-            # Scale-invariant Top-50 predicted upregulated vital-organ overlap (%)
-            off_risk_raw = topk_up_overlap_pct(s2_raw, is_vital_high, k=50)
-            off_risk_cal = topk_up_overlap_pct(cal_v, is_vital_high, k=50)
+            # Scale-invariant Top-50 predicted upregulated overlap on held-out independent vital_eval_genes (%)
+            off_risk_raw = topk_up_overlap_pct(s2_raw, is_vital_eval, k=50)
+            off_risk_cal = topk_up_overlap_pct(cal_v, is_vital_eval, k=50)
 
             sp_raw = float(spearmanr(obs_v, s2_raw).statistic) if np.std(s2_raw) > 1e-12 else 0.0
             sp_cal = float(spearmanr(obs_v, cal_v).statistic) if np.std(cal_v) > 1e-12 else 0.0

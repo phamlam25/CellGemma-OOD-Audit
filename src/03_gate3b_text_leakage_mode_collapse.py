@@ -94,6 +94,8 @@ def top_genes(v: np.ndarray, genes: list[str], k: int = 1000) -> str:
     ranked = [genes[i].upper() for i in np.argsort(v)[::-1] if v[i] > 0]
     return " ".join(ranked[:k])
 
+ANTI_PD1_COMBO_PATIENTS = {"P21", "P24", "P25", "P32"}
+
 def build_perturbation_text(dataset: str, unit_id: str, kg_sentences: dict[str, str]) -> str:
     if dataset == "KOLF2.1J_CRISPRi":
         tg = unit_id.split("_")[0].upper()
@@ -105,7 +107,10 @@ def build_perturbation_text(dataset: str, unit_id: str, kg_sentences: dict[str, 
     if dataset == "GSE165897_HGSOC":
         return "Platinum-taxane neoadjuvant chemotherapy"
     if dataset == "GSE205506_CRC":
-        return "Toripalimab anti-PD-1 immunotherapy"
+        pid = unit_id.split("_")[0].upper()
+        if pid in ANTI_PD1_COMBO_PATIENTS:
+            return "Toripalimab anti-PD-1 plus celecoxib combination immunotherapy"
+        return "Toripalimab anti-PD-1 monotherapy"
     return unit_id
 
 def parse_signed_tokens(text: str, gene_to_idx: dict[str, int]) -> tuple[list[str], list[str], list[str]]:

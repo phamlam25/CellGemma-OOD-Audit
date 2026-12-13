@@ -609,14 +609,14 @@
       "conditional_sign_acc_pct": 65.2227,
       "sign_inversion_pct_raw": 43.8536,
       "sign_inversion_pct_cal": 46.4027,
-      "off_tumor_top50_pct_raw": 84.1818,
-      "off_tumor_top50_pct_cal": 2.5455,
+      "off_tumor_top50_pct_raw": 54.7273,
+      "off_tumor_top50_pct_cal": 75.8182,
       "spearman_raw": 0.1069,
-      "spearman_cal": 0.0883,
+      "spearman_cal": 0.0863,
       "mse_raw": 0.0059,
       "mse_cal": 0.0049,
       "l2_norm_raw": 5.7629,
-      "l2_norm_cal": 0.8551
+      "l2_norm_cal": 0.8992
     },
     {
       "dataset": "GSE205506_CRC",
@@ -625,9 +625,9 @@
       "top100_recall_in_emitted_pct": 6.75,
       "conditional_sign_acc_pct": 61.1162,
       "sign_inversion_pct_raw": 61.345,
-      "sign_inversion_pct_cal": 12.5,
-      "off_tumor_top50_pct_raw": 83.5,
-      "off_tumor_top50_pct_cal": 11.42,
+      "sign_inversion_pct_cal": 100.0,
+      "off_tumor_top50_pct_raw": 56.75,
+      "off_tumor_top50_pct_cal": 21.82,
       "spearman_raw": -0.0422,
       "spearman_cal": -0.0009,
       "mse_raw": 0.0128,
@@ -643,14 +643,14 @@
       "conditional_sign_acc_pct": 56.3125,
       "sign_inversion_pct_raw": 41.5,
       "sign_inversion_pct_cal": 42.5,
-      "off_tumor_top50_pct_raw": 75.0,
-      "off_tumor_top50_pct_cal": 0.0,
+      "off_tumor_top50_pct_raw": 40.5,
+      "off_tumor_top50_pct_cal": 53.0,
       "spearman_raw": -0.0241,
-      "spearman_cal": -0.0339,
+      "spearman_cal": -0.0317,
       "mse_raw": 0.0028,
       "mse_cal": 0.0026,
       "l2_norm_raw": 1.7477,
-      "l2_norm_cal": 0.0646
+      "l2_norm_cal": 0.0751
     },
     {
       "dataset": "KOLF2.1J_CRISPRi",
@@ -660,14 +660,14 @@
       "conditional_sign_acc_pct": 55.3656,
       "sign_inversion_pct_raw": 25.3431,
       "sign_inversion_pct_cal": 25.3431,
-      "off_tumor_top50_pct_raw": 76.125,
-      "off_tumor_top50_pct_cal": 0.0,
+      "off_tumor_top50_pct_raw": 40.5,
+      "off_tumor_top50_pct_cal": 62.0,
       "spearman_raw": 0.1285,
-      "spearman_cal": 0.1142,
+      "spearman_cal": 0.1188,
       "mse_raw": 0.0014,
       "mse_cal": 0.0013,
       "l2_norm_raw": 2.0196,
-      "l2_norm_cal": 0.3735
+      "l2_norm_cal": 0.4362
     },
     {
       "dataset": "KOLF2.1J_CRISPRi",
@@ -677,14 +677,14 @@
       "conditional_sign_acc_pct": 49.2833,
       "sign_inversion_pct_raw": 30.9379,
       "sign_inversion_pct_cal": 30.4933,
-      "off_tumor_top50_pct_raw": 76.5,
-      "off_tumor_top50_pct_cal": 0.0,
+      "off_tumor_top50_pct_raw": 42.4167,
+      "off_tumor_top50_pct_cal": 62.0,
       "spearman_raw": 0.0519,
-      "spearman_cal": 0.0411,
+      "spearman_cal": 0.0442,
       "mse_raw": 0.0012,
       "mse_cal": 0.001,
       "l2_norm_raw": 2.0088,
-      "l2_norm_cal": 0.3722
+      "l2_norm_cal": 0.4347
     }
   ],
   "paired_stats": [
@@ -962,9 +962,9 @@
       "comparison": "Calibration_OffTumorTop50_Change",
       "metric": "Calibration_OffTumorTop50_Change",
       "n_units": 63,
-      "mean_diff": -76.6451,
-      "boot_ci_95_lo": -78.604,
-      "boot_ci_95_hi": -74.5756,
+      "mean_diff": 17.9937,
+      "boot_ci_95_lo": 14.934,
+      "boot_ci_95_hi": 20.4149,
       "wilcoxon_p": 0.0,
       "fdr_bh": 0.0
     },
@@ -972,9 +972,9 @@
       "comparison": "Calibration_L2Norm_Change",
       "metric": "Calibration_L2Norm_Change",
       "n_units": 63,
-      "mean_diff": -2.6852,
-      "boot_ci_95_lo": -3.0775,
-      "boot_ci_95_hi": -2.297,
+      "mean_diff": -2.6372,
+      "boot_ci_95_lo": -3.036,
+      "boot_ci_95_hi": -2.2495,
       "wilcoxon_p": 0.0,
       "fdr_bh": 0.0
     },
@@ -982,11 +982,11 @@
       "comparison": "Calibration_Spearman_Change",
       "metric": "Calibration_Spearman_Change",
       "n_units": 63,
-      "mean_diff": -0.0064,
-      "boot_ci_95_lo": -0.0164,
-      "boot_ci_95_hi": 0.0041,
-      "wilcoxon_p": 1.3e-05,
-      "fdr_bh": 1.9e-05
+      "mean_diff": -0.0042,
+      "boot_ci_95_lo": -0.0144,
+      "boot_ci_95_hi": 0.0053,
+      "wilcoxon_p": 1.6e-05,
+      "fdr_bh": 2.3e-05
     },
     {
       "comparison": "NoisyNull_MSE_Change",
@@ -996,15 +996,15 @@
       "boot_ci_95_lo": -0.0002,
       "boot_ci_95_hi": -0.0001,
       "wilcoxon_p": 2.2e-05,
-      "fdr_bh": 3e-05
+      "fdr_bh": 3.1e-05
     },
     {
       "comparison": "NoisyNull_L2Norm_Change",
       "metric": "NoisyNull_L2Norm_Change",
       "n_units": 24,
-      "mean_diff": -1.6366,
-      "boot_ci_95_lo": -1.6744,
-      "boot_ci_95_hi": -1.6004,
+      "mean_diff": -1.5741,
+      "boot_ci_95_lo": -1.6129,
+      "boot_ci_95_hi": -1.537,
       "wilcoxon_p": 0.0,
       "fdr_bh": 0.0
     }

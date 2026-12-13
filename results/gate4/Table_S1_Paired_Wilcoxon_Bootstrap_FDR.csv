@@ -1,33 +1,35 @@
-comparison,metric,n_units,mean_diff,boot_ci_95_lo,boot_ci_95_hi,wilcoxon_p,fdr_bh,wilcoxon_p_fmt,fdr_bh_fmt
-CellGemma_vs_Zero_change,spearman_r,63,0.0642,0.0408,0.0899,1.1e-05,1.7e-05,< 0.0001,< 0.0001
-CellGemma_vs_Zero_change,mse,63,0.0005,0.0003,0.0008,0.0,0.0,< 0.0001,< 0.0001
-CellGemma_vs_Zero_change,direction_acc_top100,63,58.8571,55.3476,62.3655,0.0,0.0,< 0.0001,< 0.0001
-CellGemma_vs_Mean_Shift,spearman_r,63,-0.1435,-0.1846,-0.1046,0.0,0.0,< 0.0001,< 0.0001
-CellGemma_vs_Mean_Shift,mse,63,0.0008,0.0003,0.0013,1e-06,2e-06,< 0.0001,< 0.0001
-CellGemma_vs_Mean_Shift,direction_acc_top100,63,-19.6825,-23.5083,-15.9206,0.0,0.0,< 0.0001,< 0.0001
-CellGemma_vs_Ridge,spearman_r,63,-0.0041,-0.0332,0.0265,0.415252,0.428647,0.4153,0.4286
-CellGemma_vs_Ridge,mse,63,0.0006,0.0003,0.0009,0.0,1e-06,< 0.0001,< 0.0001
-CellGemma_vs_Ridge,direction_acc_top100,63,-9.8413,-14.8754,-5.0778,8e-06,1.3e-05,< 0.0001,< 0.0001
-CellGemma_vs_LightGBM,spearman_r,63,-0.0595,-0.0876,-0.0295,2e-06,4e-06,< 0.0001,< 0.0001
-CellGemma_vs_LightGBM,mse,63,0.0006,0.0004,0.0009,0.0,0.0,< 0.0001,< 0.0001
-CellGemma_vs_LightGBM,direction_acc_top100,63,-13.2063,-17.35,-9.5706,0.0,0.0,< 0.0001,< 0.0001
-CellGemma_vs_Geneformer,spearman_r,63,-0.1435,-0.1852,-0.1046,0.0,0.0,< 0.0001,< 0.0001
-CellGemma_vs_Geneformer,mse,63,0.0008,0.0003,0.0014,1e-06,2e-06,< 0.0001,< 0.0001
-CellGemma_vs_Geneformer,direction_acc_top100,63,-19.6825,-23.5714,-15.5075,0.0,0.0,< 0.0001,< 0.0001
-CellGemma_vs_CellGemma_Stage1,spearman_r,63,0.0422,0.0207,0.0648,0.000604,0.000773,0.0006,0.0008
-CellGemma_vs_CellGemma_Stage1,mse,63,-0.0032,-0.0037,-0.0028,0.0,0.0,< 0.0001,< 0.0001
-CellGemma_vs_CellGemma_Stage1,direction_acc_top100,63,53.5079,49.5234,57.4762,0.0,0.0,< 0.0001,< 0.0001
-Masked_minus_Standard,spearman_r,39,0.0001,-0.0014,0.0015,0.567198,0.567198,0.5672,0.5672
-Masked_minus_Standard,direction_acc_top100,39,-0.5641,-1.5128,0.3333,0.346747,0.382618,0.3467,0.3826
-Masked_minus_Standard,stage1_spearman_r,39,-0.0051,-0.0142,0.0034,0.402413,0.428647,0.4024,0.4286
-Masked_minus_Standard,stage1_direction_acc_top100,39,1.5897,-0.6929,3.641,0.109628,0.12993,0.1096,0.1299
-Permuted_minus_Standard,spearman_r,39,-0.0017,-0.0036,-0.0001,0.279458,0.31938,0.2795,0.3194
-Permuted_minus_Standard,direction_acc_top100,39,-1.2308,-2.4109,-0.1538,0.019013,0.023401,0.0190,0.0234
-Permuted_minus_Standard,stage1_spearman_r,39,-0.031,-0.0416,-0.0216,0.0,0.0,< 0.0001,< 0.0001
-Permuted_minus_Standard,stage1_direction_acc_top100,39,-5.1538,-7.6923,-2.9231,0.000138,0.000184,0.0001,0.0002
-Calibration_MSE_Change,Calibration_MSE_Change,63,-0.0005,-0.0008,-0.0003,0.0,0.0,< 0.0001,< 0.0001
-Calibration_OffTumorTop50_Change,Calibration_OffTumorTop50_Change,63,-76.6451,-78.604,-74.5756,0.0,0.0,< 0.0001,< 0.0001
-Calibration_L2Norm_Change,Calibration_L2Norm_Change,63,-2.6852,-3.0775,-2.297,0.0,0.0,< 0.0001,< 0.0001
-Calibration_Spearman_Change,Calibration_Spearman_Change,63,-0.0064,-0.0164,0.0041,1.3e-05,1.9e-05,< 0.0001,< 0.0001
-NoisyNull_MSE_Change,NoisyNull_MSE_Change,24,-0.0002,-0.0002,-0.0001,2.2e-05,3e-05,< 0.0001,< 0.0001
-NoisyNull_L2Norm_Change,NoisyNull_L2Norm_Change,24,-1.6366,-1.6744,-1.6004,0.0,0.0,< 0.0001,< 0.0001
+comparison,metric,n_units,mean_diff,median_diff,boot_ci_95_lo,boot_ci_95_hi,wilcoxon_p,fdr_bh,wilcoxon_p_fmt,fdr_bh_fmt
+CellGemma_vs_Zero_change,spearman_r,63,0.0642,0.0582,0.0407,0.0895,1.1419893580647046e-05,2.2839787161294093e-05,< 0.0001,< 0.0001
+CellGemma_vs_Zero_change,mse,63,0.0005,0.0001,0.0003,0.0008,1.5054690417206217e-07,4.265495618208428e-07,< 0.0001,< 0.0001
+CellGemma_vs_Zero_change,direction_acc_top100,63,58.8571,62.0,55.1107,62.4448,5.259908144615935e-12,4.500266559628667e-11,< 0.0001,< 0.0001
+CellGemma_vs_Mean_Shift,spearman_r,63,-0.1435,-0.1159,-0.1822,-0.1071,2.637746398382725e-09,9.964819727223626e-09,< 0.0001,< 0.0001
+CellGemma_vs_Mean_Shift,mse,63,0.0008,0.0002,0.0003,0.0014,1.1946061880402133e-06,2.6216404774777073e-06,< 0.0001,< 0.0001
+CellGemma_vs_Mean_Shift,direction_acc_top100,63,-19.6825,-18.0,-23.8429,-15.7619,8.088144005080329e-11,5.499937923454624e-10,< 0.0001,< 0.0001
+CellGemma_vs_Ridge,spearman_r,63,0.0248,0.0781,-0.0157,0.0627,0.15346097085845692,0.18634546461384055,0.1535,0.1863
+CellGemma_vs_Ridge,mse,63,0.0006,0.0001,0.0003,0.0009,5.270806461960306e-07,1.2800529979046457e-06,< 0.0001,< 0.0001
+CellGemma_vs_Ridge,direction_acc_top100,63,-5.6508,-2.0,-10.7468,-0.6464,0.13223665955013747,0.16652023795202495,0.1322,0.1665
+CellGemma_vs_LightGBM,spearman_r,63,-0.0216,-0.0255,-0.0586,0.0183,0.20902168217441017,0.24505990323896365,0.2090,0.2451
+CellGemma_vs_LightGBM,mse,63,0.0006,0.0002,0.0003,0.0009,2.9543296008126914e-07,7.726708186740886e-07,< 0.0001,< 0.0001
+CellGemma_vs_LightGBM,direction_acc_top100,63,-7.127,-5.0,-12.319,-2.3329,0.019315288282269253,0.026268792063886184,0.0193,0.0263
+CellGemma_vs_Geneformer,spearman_r,63,-0.154,-0.1239,-0.1969,-0.115,1.286377968106336e-09,5.4671063644519275e-09,< 0.0001,< 0.0001
+CellGemma_vs_Geneformer,mse,63,0.0006,0.0002,-0.0003,0.0015,9.033789684317603e-05,0.0001462613567937136,< 0.0001,0.0001
+CellGemma_vs_Geneformer,direction_acc_top100,63,-20.1746,-18.0,-24.3655,-15.825,6.797532789305058e-10,3.3016587833767426e-09,< 0.0001,< 0.0001
+CellGemma_vs_CellGemma_Stage1,spearman_r,63,0.0392,0.0484,0.0182,0.06,0.0006349553588323783,0.0009386296608826462,0.0006,0.0009
+CellGemma_vs_CellGemma_Stage1,mse,63,0.0003,-0.0002,0.0001,0.0006,0.4898053559479762,0.5046479424918543,0.4898,0.5046
+CellGemma_vs_CellGemma_Stage1,direction_acc_top100,63,50.9524,56.0,46.7452,54.8095,5.238995430334676e-12,4.500266559628667e-11,< 0.0001,< 0.0001
+Calibration_MSE_Change,mse,63,-0.0005,-0.0002,-0.0008,-0.0003,3.073035194006079e-08,9.49847241783697e-08,< 0.0001,< 0.0001
+Calibration_OffTumorTop50_HeldOut_Change,off_tumor_top50_pct,57,17.9937,20.0,14.8514,20.5272,1.2511575934888364e-08,4.253935817862044e-08,< 0.0001,< 0.0001
+Calibration_L2Norm_Change,l2_norm,63,-2.6372,-1.6344,-3.0179,-2.2584,5.2944312466219616e-12,4.500266559628667e-11,< 0.0001,< 0.0001
+Calibration_Spearman_Change,spearman_r,63,-0.0042,-0.0085,-0.0141,0.0055,1.5852704238752363e-05,2.9943996895421126e-05,< 0.0001,< 0.0001
+NoisyNull_MSE_Change,mse,24,-0.0002,-0.0002,-0.0002,-0.0001,2.405075127855361e-05,4.088627717354114e-05,< 0.0001,< 0.0001
+NoisyNull_L2Norm_Change,l2_norm,24,-1.5741,-1.5833,-1.611,-1.5326,1.9422473917313123e-05,3.4756005957297166e-05,< 0.0001,< 0.0001
+Calibration_Spearman_Change_NonAbstained,spearman_r,55,-0.0108,-0.009,-0.014,-0.0085,3.775927753403127e-10,2.1396923935951054e-09,< 0.0001,< 0.0001
+KOLF21J_GeneLevel_CellGemma_vs_Mean_Shift,spearman_r,31,-0.1176,-0.1225,-0.132,-0.1016,1.2337131658718622e-06,2.6216404774777073e-06,< 0.0001,< 0.0001
+Masked_minus_Standard,spearman_r,39,0.0001,0.0001,-0.0014,0.0015,0.567198,0.567198,0.5672,0.5672
+Masked_minus_Standard,direction_acc_top100,39,-0.5641,-0.5641,-1.5128,0.3333,0.346747,0.3803031612903226,0.3467,0.3803
+Masked_minus_Standard,stage1_spearman_r,39,-0.0051,-0.0051,-0.0142,0.0034,0.402413,0.42756381250000003,0.4024,0.4276
+Masked_minus_Standard,stage1_direction_acc_top100,39,1.5897,1.5897,-0.6929,3.641,0.109628,0.14335969230769233,0.1096,0.1434
+Permuted_minus_Standard,spearman_r,39,-0.0017,-0.0017,-0.0036,-0.0001,0.279458,0.31671906666666666,0.2795,0.3167
+Permuted_minus_Standard,direction_acc_top100,39,-1.2308,-1.2308,-2.4109,-0.1538,0.019013,0.026268792063886184,0.0190,0.0263
+Permuted_minus_Standard,stage1_spearman_r,39,-0.031,-0.031,-0.0416,-0.0216,0.0,0.0,< 0.0001,< 0.0001
+Permuted_minus_Standard,stage1_direction_acc_top100,39,-5.1538,-5.1538,-7.6923,-2.9231,0.000138,0.00021327272727272728,0.0001,0.0002

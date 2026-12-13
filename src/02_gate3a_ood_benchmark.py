@@ -100,6 +100,8 @@ def top_genes(v: np.ndarray, genes: list[str], k: int = 1000) -> str:
     ranked = [genes[i].upper() for i in np.argsort(v)[::-1] if v[i] > 0]
     return " ".join(ranked[:k])
 
+ANTI_PD1_COMBO_PATIENTS = {"P21", "P24", "P25", "P32"}
+
 def build_perturbation_text(dataset: str, unit_id: str, kg_sentences: dict[str, str]) -> str:
     if dataset == "KOLF2.1J_CRISPRi":
         tg = unit_id.split("_")[0].upper()
@@ -111,7 +113,10 @@ def build_perturbation_text(dataset: str, unit_id: str, kg_sentences: dict[str, 
     if dataset == "GSE165897_HGSOC":
         return "Platinum-taxane neoadjuvant chemotherapy"
     if dataset == "GSE205506_CRC":
-        return "Toripalimab anti-PD-1 immunotherapy"
+        pid = unit_id.split("_")[0].upper()
+        if pid in ANTI_PD1_COMBO_PATIENTS:
+            return "Toripalimab anti-PD-1 plus celecoxib combination immunotherapy"
+        return "Toripalimab anti-PD-1 monotherapy"
     return unit_id
 
 def parse_signed_tokens(text: str, gene_to_idx: dict[str, int]) -> tuple[list[str], list[str], list[str]]:
@@ -182,8 +187,11 @@ def compute_metrics(obs: np.ndarray, pred: np.ndarray) -> dict:
         if np.any(np.abs(pred[top100_idx]) > 1e-12)
         else 0.0
     )
-    pred_top20 = set(np.argsort(np.abs(pred))[::-1][:20])
-    prec20 = len(pred_top20 & set(top20_idx)) / 20.0
+    if np.all(np.abs(pred) <= 1e-12):
+        prec20 = 0.0
+    else:
+        pred_top20 = set(np.argsort(np.abs(pred))[::-1][:20])
+        prec20 = len(pred_top20 & set(top20_idx)) / 20.0
     y_bin = np.zeros_like(obs, dtype=int)
     y_bin[top100_idx] = 1
     try:
@@ -384,13 +392,59 @@ def main() -> None:
     eval_units = prepare_eval_units(cellgemma_vocab, decoders)
     log_msg(f"Total independent evaluation units prepared: {len(eval_units)}")
 
-    # 1. Geneformer embeddings with strict dictionary filtering
-    gf_files = list_repo_files("ctheodoris/Geneformer")
-    tok_pkl = next(f for f in gf_files if "token_dictionary" in f and f.endswith(".pkl"))
-    with open(hf_hub_download("ctheodoris/Geneformer", tok_pkl), "rb") as f:
-        gf_dict = pickle.load(f)
+    # 1. Geneformer embeddings with HGNC -> Ensembl mapping and strict dictionary filtering
     gf_model = AutoModel.from_pretrained("ctheodoris/Geneformer").to("cuda:0").eval()
-    max_seq = min(512, int(getattr(gf_model.config, "max_position_embeddings", 2048)))
+    gf_vocab_size = int(gf_model.config.vocab_size)
+    max_seq = int(getattr(gf_model.config, "max_position_embeddings", 2048))
+
+    gf_files = list_repo_files("ctheodoris/Geneformer")
+    tok_candidates = [f for f in gf_files if "token_dictionary" in f and f.endswith(".pkl")]
+    gf_dict = None
+    for tok_pkl in tok_candidates:
+        with open(hf_hub_download("ctheodoris/Geneformer", tok_pkl), "rb") as f:
+            cand = pickle.load(f)
+        if len(cand) == gf_vocab_size or max(int(v) for v in cand.values()) < gf_vocab_size:
+            gf_dict = cand
+            log_msg(f"Selected Geneformer token dictionary: {tok_pkl} (len={len(cand)}, vocab_size={gf_vocab_size})")
+            break
+    if gf_dict is None:
+        with open(hf_hub_download("ctheodoris/Geneformer", tok_candidates[0]), "rb") as f:
+            cand = pickle.load(f)
+        gf_dict = {k: int(v) for k, v in cand.items() if int(v) < gf_vocab_size}
+        log_msg(f"Filtered Geneformer token dictionary {tok_candidates[0]} to vocab_size={gf_vocab_size} (kept={len(gf_dict)})")
+
+    all_hgnc = sorted({g.upper() for u in eval_units for g in u["var_names"]})
+    hgnc_to_ens = {}
+    has_ensembl = any(str(k).startswith("ENSG") for k in list(gf_dict.keys())[:50])
+    if not has_ensembl:
+        hgnc_to_ens = {g: g for g in all_hgnc if g in gf_dict}
+    else:
+        import urllib.request
+        # Use mygene.info batch query for fast, deterministic HGNC -> Ensembl Gene ID mapping
+        for start in range(0, len(all_hgnc), 1000):
+            chunk = all_hgnc[start:start + 1000]
+            payload = json.dumps({"q": chunk, "scopes": "symbol", "species": "human", "fields": "ensembl.gene"}).encode("utf-8")
+            req = urllib.request.Request(
+                "https://mygene.info/v3/query",
+                data=payload,
+                headers={"Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                hits = json.loads(resp.read().decode("utf-8"))
+            for h in hits:
+                q = str(h.get("query", "")).upper()
+                ens = h.get("ensembl")
+                if not ens or q in hgnc_to_ens:
+                    continue
+                ens_list = ens if isinstance(ens, list) else [ens]
+                for item in ens_list:
+                    gid = item.get("gene") if isinstance(item, dict) else None
+                    if gid and gid in gf_dict:
+                        hgnc_to_ens[q] = gid
+                        break
+    if len(hgnc_to_ens) < 5000:
+        raise RuntimeError(f"HGNC->Ensembl mapping matched only {len(hgnc_to_ens)} genes in Geneformer dictionary.")
+    log_msg(f"Mapped {len(hgnc_to_ens)} / {len(all_hgnc)} HGNC genes to Geneformer Ensembl tokens.")
 
     gf_embs = {}
     unit_ctrl_for_gf = {}
@@ -403,9 +457,9 @@ def main() -> None:
                 c_vec[vlist.index(tg)] = 0.0
         unit_ctrl_for_gf[u["global_idx"]] = c_vec
         ranked_all = [vlist[k] for k in np.argsort(c_vec)[::-1] if c_vec[k] > 0]
-        valid_ids = [int(gf_dict[g]) for g in ranked_all if g in gf_dict][:max_seq]
-        if not valid_ids:
-            valid_ids = [int(next(iter(gf_dict.values())))]
+        valid_ids = [int(gf_dict[hgnc_to_ens[g]]) for g in ranked_all if g in hgnc_to_ens][:max_seq]
+        if len(valid_ids) < 100:
+            raise RuntimeError(f"Unit {u['unit_id']} matched only {len(valid_ids)} Geneformer tokens.")
         t_in = torch.tensor([valid_ids], dtype=torch.long, device="cuda:0")
         with torch.no_grad():
             emb = gf_model(input_ids=t_in).last_hidden_state.mean(dim=1).cpu().numpy().ravel()
@@ -436,13 +490,14 @@ def main() -> None:
             ms_vec = Y_obs[tr].mean(axis=0)
             ms_preds[te] = ms_vec
 
-            X_g_tr = np.column_stack([X_ctrl[tr].mean(axis=0), mean_vec])
+            # Zero-leakage Ridge and LightGBM fit strictly on baseline expression (no CellGemma mean_delta_global)
+            X_g_tr = X_ctrl[tr].mean(axis=0, keepdims=True).T
             r_mod = Ridge(alpha=10.0).fit(X_g_tr, ms_vec)
             l_mod = LGBMRegressor(n_estimators=100, random_state=SEED, verbose=-1).fit(X_g_tr, ms_vec)
             gf_mod = Ridge(alpha=1.0).fit(E_gf[tr], Y_obs[tr])
 
             for ti in te:
-                X_g_te = np.column_stack([X_ctrl[ti], mean_vec])
+                X_g_te = X_ctrl[ti:ti + 1].T
                 ridge_preds[ti] = r_mod.predict(X_g_te)
                 lgbm_preds[ti] = l_mod.predict(X_g_te)
                 gf_preds[ti] = gf_mod.predict(E_gf[ti:ti + 1]).ravel()
@@ -510,8 +565,8 @@ def main() -> None:
         s2_lfc_mean = 0.5 * (lfc_a + lfc_b)
         s2_res_mean = 0.5 * (res_a + res_b)
 
-        met_s1 = compute_metrics(u["obs_delta"], s1_a)
-        met_s1["n_signed_tokens"] = len(tok_a)
+        met_s1 = compute_metrics(u["obs_delta"], s1_mean)
+        met_s1["n_signed_tokens"] = round(0.5 * (len(tok_a) + len(tok_b)), 1)
         met_s1["self_consistency_jaccard"] = round(float(jaccard_sc), 4)
         bench_rows.append({
             "dataset": u["dataset"], "unit_id": u["unit_id"], "tier": u["tier"],

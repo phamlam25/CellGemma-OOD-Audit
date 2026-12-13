@@ -1,0 +1,109 @@
+{
+  "cellgemma_vocab_size": 20357,
+  "checkpoint_files": [
+    "cellgemma_vocab.json (0.2 MB)",
+    "drug_ood_gse292402.h5ad (1279.2 MB)",
+    "gate1_qc_summary.csv (0.0 MB)",
+    "gate2_patient_cohort_summary.csv (0.0 MB)",
+    "gate2_perturbation_stratification.csv (0.0 MB)",
+    "gate2_tabula_sapiens_organs.csv (0.0 MB)",
+    "gse165897_hgsoc.h5ad (426.1 MB)",
+    "gse205506_crc.h5ad (441.2 MB)",
+    "kolf21j_crispri.h5ad (448.2 MB)",
+    "tabula_sapiens_healthy.h5ad (78.0 MB)"
+  ],
+  "qc_summary": [
+    {
+      "dataset": "KOLF2.1J_CRISPRi_Chromatin",
+      "n_cells_raw": 16723,
+      "n_cells_after_qc": 16723,
+      "n_doublets_removed": 8,
+      "n_cells_final": 16715,
+      "n_genes_hgnc": 23001,
+      "n_genes_in_cellgemma_vocab": 18679,
+      "median_umi_final": 976536.75,
+      "median_genes_final": 6142.0
+    },
+    {
+      "dataset": "GSE292402",
+      "n_cells_raw": 100165,
+      "n_cells_after_qc": 97706,
+      "n_doublets_removed": 47,
+      "n_cells_final": 97659,
+      "n_genes_hgnc": 24103,
+      "n_genes_in_cellgemma_vocab": 19445,
+      "median_umi_final": 8207.0,
+      "median_genes_final": 2903.0
+    },
+    {
+      "dataset": "GSE165897_HGSOC",
+      "n_cells_raw": 51786,
+      "n_cells_after_qc": 51059,
+      "n_doublets_removed": 45,
+      "n_cells_final": 51014,
+      "n_genes_hgnc": 23158,
+      "n_genes_in_cellgemma_vocab": 17451,
+      "median_umi_final": 3985.0,
+      "median_genes_final": 1263.0
+    },
+    {
+      "dataset": "GSE205506_CRC",
+      "n_cells_raw": 324020,
+      "n_cells_after_qc": 55797,
+      "n_doublets_removed": 234,
+      "n_cells_final": 55563,
+      "n_genes_hgnc": 23457,
+      "n_genes_in_cellgemma_vocab": 19492,
+      "median_umi_final": 3339.0,
+      "median_genes_final": 1205.0
+    },
+    {
+      "dataset": "Tabula_Sapiens_Healthy",
+      "n_cells_raw": 10000,
+      "n_cells_after_qc": 4608,
+      "n_doublets_removed": 42,
+      "n_cells_final": 4566,
+      "n_genes_hgnc": 42307,
+      "n_genes_in_cellgemma_vocab": 19725,
+      "median_umi_final": 10255.0,
+      "median_genes_final": 3139.0
+    }
+  ],
+  "stratification_counts": {
+    "GSE292402__Clean": 5,
+    "KOLF2.1J_CRISPRi_Chromatin__Clean": 16,
+    "KOLF2.1J_CRISPRi_Chromatin__Intermediate": 29,
+    "KOLF2.1J_CRISPRi_Chromatin__Noisy_Null": 155
+  },
+  "patient_cohort_coverage": {
+    "GSE165897_HGSOC": {
+      "total_patients": 11,
+      "paired_pre_post_patients": 11,
+      "total_cells": 51014
+    },
+    "GSE205506_CRC": {
+      "total_patients": 40,
+      "paired_pre_post_patients": 0,
+      "total_cells": 55563
+    }
+  },
+  "tabula_sapiens_coverage": {
+    "organ_counts": {
+      "lung": 1954,
+      "heart": 1342,
+      "liver": 868,
+      "kidney": 402
+    },
+    "tissue_counts": {
+      "lung": 1954,
+      "liver": 868,
+      "cardiac atrium": 577,
+      "kidney": 375,
+      "heart": 339,
+      "cardiac ventricle": 160,
+      "right cardiac atrium": 134,
+      "heart right ventricle": 132,
+      "cortex of kidney": 27
+    }
+  }
+}

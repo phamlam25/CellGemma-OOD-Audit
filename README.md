@@ -1,9 +1,10 @@
 # Out-of-Distribution Audit and Post-Hoc Calibration of CellGemma (`07_CellGemma_Audit_Benchmark`)
 
 - **Title:** *Out-of-distribution audit and post-hoc calibration of the CellGemma single-cell foundation model*
-- **Authors:** Pham The Lam (First & Corresponding Author, ORCID: `0009-0003-4031-2690`, `phamlam252k4@gmail.com`), Nguyen Dinh Ky (ORCID: `0009-0005-4148-2338`, `Dinhky271@gmail.com`), Dang Dinh Phuc Duy (ORCID: `0009-0008-7284-8752`, `phucduy1812005@gmail.com`) (Hanoi Medical University, Vietnam)
+- **Authors:** Pham The Lam (First & Corresponding Author, ORCID: `0009-0003-4031-2690`, `phamlam252k4@gmail.com`), Nguyen Dinh Ky (ORCID: `0009-0005-4148-2338`, `Dinhky271@gmail.com`), Dang Dinh Phuc Duy (ORCID: `0009-0008-7284-8752`, `phucduy1812005@gmail.com`), Nguyen Dang Linh Chi (ORCID: `0009-0003-4110-9352`, `nguyendanglinhchi1192006@gmail.com`), and Pham Cam Phuong (ORCID: `0000-0002-4342-0959`, `phamcamphuong@gmail.com`; Bach Mai Hospital, Hanoi Medical University, and VNU University of Medicine and Pharmacy)
 - **OSF Preregistration:** https://osf.io/cp2zt/overview
-- **Main Manuscript:** `doc/05_Manuscript_CellGemma_Audit_Big4.docx` | `doc/05_Manuscript_CellGemma_Audit_Big4.pdf`
+- **bioRxiv Preprint:** https://doi.org/10.64898/2026.12.06.771668
+- **Main Manuscript:** `doc/05_Manuscript_CellGemma_Audit_Big4_v2.docx` | `doc/05_Manuscript_CellGemma_Audit_Big4_v2.pdf`
 - **Supplementary SAP & SOP:** `doc/09_SAP_and_SOP_CellGemma_Audit.docx` | `doc/09_SAP_and_SOP_CellGemma_Audit.pdf`
 - **Literate Audit Vignette (RPubs HTML):** `doc/07_Professor_RPubs_Style_Audit_Report.html`
 
