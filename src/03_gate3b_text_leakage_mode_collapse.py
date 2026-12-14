@@ -94,8 +94,6 @@ def top_genes(v: np.ndarray, genes: list[str], k: int = 1000) -> str:
     ranked = [genes[i].upper() for i in np.argsort(v)[::-1] if v[i] > 0]
     return " ".join(ranked[:k])
 
-ANTI_PD1_COMBO_PATIENTS = {"P21", "P24", "P25", "P32"}
-
 def build_perturbation_text(dataset: str, unit_id: str, kg_sentences: dict[str, str]) -> str:
     if dataset == "KOLF2.1J_CRISPRi":
         tg = unit_id.split("_")[0].upper()
@@ -107,10 +105,7 @@ def build_perturbation_text(dataset: str, unit_id: str, kg_sentences: dict[str, 
     if dataset == "GSE165897_HGSOC":
         return "Platinum-taxane neoadjuvant chemotherapy"
     if dataset == "GSE205506_CRC":
-        pid = unit_id.split("_")[0].upper()
-        if pid in ANTI_PD1_COMBO_PATIENTS:
-            return "Toripalimab anti-PD-1 plus celecoxib combination immunotherapy"
-        return "Toripalimab anti-PD-1 monotherapy"
+        return "Toripalimab anti-PD-1 immunotherapy"
     return unit_id
 
 def parse_signed_tokens(text: str, gene_to_idx: dict[str, int]) -> tuple[list[str], list[str], list[str]]:
@@ -140,10 +135,9 @@ def reconstruct_stage1_and_stage2(
     up, down, valid_signed = parse_signed_tokens(text, gene_to_idx)
 
     stage1_vec = np.zeros_like(baseline, dtype=np.float32)
-    n_tot = max(len(valid_signed), 1)
     for rank, tok in enumerate(valid_signed):
         sign = 1.0 if tok[0] == "+" else -1.0
-        stage1_vec[gene_to_idx[tok[1:]]] = sign * (1.0 - rank / (n_tot + 1.0))
+        stage1_vec[gene_to_idx[tok[1:]]] = sign / np.sqrt(rank + 1.0)
 
     residual_vec = np.zeros_like(baseline, dtype=np.float32)
     if up or down:
@@ -327,8 +321,10 @@ def main() -> None:
                 perm_genes = [u["var_names"][j] for j in perm_idx]
                 src_str = top_genes(u["ctrl_mean"], perm_genes, k=1000)
                 mpred_str = top_genes(u["baseline"], perm_genes, k=1000)
-                ctrl_used = u["ctrl_mean"]
-                base_used = u["baseline"]
+                # Permute ctrl_used and base_used consistently with perm_genes so Stage-2
+                # also reflects gene-label permutation rather than retaining unpermuted Mean_Global_Prior.
+                ctrl_used = u["ctrl_mean"][perm_idx]
+                base_used = u["baseline"][perm_idx]
 
             prompt = (
                 f"{PREAMBLE}\n\n{ptext}\n\n"

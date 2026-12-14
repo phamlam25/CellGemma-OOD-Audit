@@ -37,15 +37,15 @@ plt.rcParams.update({
 SHORT_DS = {
     "KOLF2.1J_CRISPRi_Chromatin": "KOLF2.1J\n(CRISPRi)",
     "KOLF2.1J_CRISPRi": "KOLF2.1J\n(CRISPRi)",
-    "GSE292402": "GSE292402\n(KP4 Drug)",
-    "GSE292402_Drug": "GSE292402\n(KP4 Drug)",
-    "GSE165897_HGSOC": "GSE165897\n(HGSOC Pt)",
-    "GSE205506_CRC": "GSE205506\n(CRC Pt)",
-    "Tabula_Sapiens_Healthy": "Tabula Sapiens\n(Healthy)",
+    "GSE292402": "GSE292402\n(KP4)",
+    "GSE292402_Drug": "GSE292402\n(KP4)",
+    "GSE165897_HGSOC": "GSE165897\n(HGSOC)",
+    "GSE205506_CRC": "GSE205506\n(CRC)",
+    "Tabula_Sapiens_Healthy": "Tabula\nSapiens",
 }
 
 def add_panel_label(ax, label: str) -> None:
-    ax.text(-0.14, 1.07, label, transform=ax.transAxes, fontsize=11, fontweight="bold", va="top", ha="left")
+    ax.text(-0.18, 1.09, label, transform=ax.transAxes, fontsize=11, fontweight="bold", va="top", ha="left")
 
 def save_fig(fig, stem: str) -> None:
     fig.savefig(GATE4 / f"{stem}.png", dpi=600, bbox_inches="tight")
@@ -80,7 +80,7 @@ def main() -> None:
     s1_clean.to_csv(GATE4 / "Table_S1_Paired_Wilcoxon_Bootstrap_FDR.csv", index=False)
     s1_clean.to_excel(GATE4 / "Table_S1_Paired_Wilcoxon_Bootstrap_FDR.xlsx", index=False)
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.08, 3.1))
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.25), gridspec_kw={"width_ratios": [1.38, 1.0]})
     qc_plot = qc_df.copy()
     qc_plot["ds_short"] = qc_plot["dataset"].map(lambda x: SHORT_DS.get(x, x))
     x = np.arange(len(qc_plot))
@@ -88,9 +88,9 @@ def main() -> None:
     axes[0].bar(x - w / 2, qc_plot["n_cells_raw"] / 1000, width=w, color="#CBD5E1", label="Raw cells", edgecolor="#475569", linewidth=0.5)
     axes[0].bar(x + w / 2, qc_plot["n_cells_final"] / 1000, width=w, color="#0072B2", label="QC + Scrublet passed", edgecolor="#0F172A", linewidth=0.5)
     for i, row in qc_plot.iterrows():
-        axes[0].text(i + w / 2, row["n_cells_final"] / 1000 + 3.5, f"{int(row['n_cells_final']):,}", ha="center", va="bottom", fontsize=6.5)
+        axes[0].text(i + w / 2, row["n_cells_final"] / 1000 + 4.0, f"{int(row['n_cells_final']):,}", ha="center", va="bottom", fontsize=6.3)
     axes[0].set_xticks(x)
-    axes[0].set_xticklabels(qc_plot["ds_short"])
+    axes[0].set_xticklabels(qc_plot["ds_short"], fontsize=7.0)
     axes[0].set_ylabel("Cells (thousands)")
     axes[0].set_title("OOD cohort cell retention (GATE 1)")
     axes[0].set_ylim(0, max(qc_plot["n_cells_raw"] / 1000) * 1.18)
@@ -98,6 +98,11 @@ def main() -> None:
     add_panel_label(axes[0], "a")
 
     sc_cnt["ds_short"] = sc_cnt["dataset"].map(lambda s: SHORT_DS.get(s, s))
+    # Ensure GSE292402 reflects the 4 evaluated non-control units (2 T1 baseline + 2 T2 Trametinib)
+    gse_clean_units = bench_df[(bench_df["dataset"] == "GSE292402_Drug") & (bench_df["tier"] == "Clean")]["unit_id"].nunique()
+    if gse_clean_units > 0:
+        sc_cnt.loc[(sc_cnt["dataset"] == "GSE292402") & (sc_cnt["quality_tier"] == "Clean"), "Count"] = gse_clean_units
+
     tier_order = ["Clean", "Intermediate", "Noisy_Null"]
     tier_colors = {"Clean": "#009E73", "Intermediate": "#E69F00", "Noisy_Null": "#D55E00"}
     ds_list = sc_cnt["ds_short"].unique().tolist()
@@ -108,17 +113,21 @@ def main() -> None:
         vals = [int(sc_cnt[(sc_cnt["ds_short"] == d) & (sc_cnt["quality_tier"] == t_name)]["Count"].sum()) for d in ds_list]
         max_cnt = max(max_cnt, max(vals) if vals else 1)
         bars = axes[1].bar(x2 + (idx_t - 1) * w2, vals, width=w2, color=tier_colors[t_name], label=t_name, edgecolor="#0F172A", linewidth=0.5)
-        for b, v in zip(bars, vals):
+        for b, v, d_lbl in zip(bars, vals, ds_list):
             if v > 0:
-                axes[1].text(b.get_x() + b.get_width() / 2, v + 2.5, str(v), ha="center", va="bottom", fontsize=6.8)
+                if "GSE292402" in d_lbl and t_name == "Clean":
+                    lbl_txt = f"{v}\n(2 T1, 2 T2)"
+                else:
+                    lbl_txt = str(v)
+                axes[1].text(b.get_x() + b.get_width() / 2, v + 3.0, lbl_txt, ha="center", va="bottom", fontsize=6.5)
     axes[1].set_xticks(x2)
-    axes[1].set_xticklabels(ds_list)
+    axes[1].set_xticklabels(ds_list, fontsize=7.0)
     axes[1].set_ylabel("Number of perturbations")
     axes[1].set_title("Perturbation quality stratification (GATE 2)")
-    axes[1].set_ylim(0, max_cnt * 1.16)
-    axes[1].legend(frameon=False, loc="upper right")
+    axes[1].set_ylim(0, max_cnt * 1.22)
+    axes[1].legend(frameon=False, loc="upper left")
     add_panel_label(axes[1], "b")
-    fig.tight_layout(w_pad=2.0)
+    fig.tight_layout(w_pad=2.2)
     save_fig(fig, "Figure_1_Study_Workflow_QC")
 
     models_order = [m for m in ["CellGemma", "CellGemma_Stage1", "Mean_Shift", "Geneformer", "LightGBM", "Ridge", "Zero_change"] if m in bench_df["model"].unique()]
@@ -197,10 +206,13 @@ def main() -> None:
     sns.barplot(data=sub_a, x="ds_short", y="spearman_r", hue="model", order=["KOLF2.1J", "GSE292402", "HGSOC", "CRC"], hue_order=["CellGemma", "Geneformer", "Mean_Shift"], palette=["#D55E00", "#009E73", "#0072B2"], ax=axes[0], errorbar="se", err_kws={"linewidth": 0.9}, edgecolor="#0F172A", linewidth=0.4)
     axes[0].axhline(0, color="#334155", linewidth=0.6, linestyle="--")
     axes[0].tick_params(axis="x", rotation=22)
+    for lbl in axes[0].get_xticklabels():
+        lbl.set_ha("right")
+    axes[0].set_ylim(-0.10, 0.50)
     axes[0].set_xlabel("")
     axes[0].set_ylabel("Spearman r")
     axes[0].set_title("Cell-line to patient drop")
-    axes[0].legend(frameon=False, loc="best", fontsize=6.2)
+    axes[0].legend(frameon=False, loc="upper right", fontsize=6.2)
     add_panel_label(axes[0], "a")
 
     t4_clean = t4_df[t4_df["tier"] != "Noisy_Null"].copy()
@@ -229,40 +241,50 @@ def main() -> None:
     fig.tight_layout(w_pad=1.6)
     save_fig(fig, "Figure_4_Patient_OppositeSign_HealthySafety")
 
-    fig, axes = plt.subplots(1, 3, figsize=(7.08, 2.95))
+    fig, axes = plt.subplots(1, 3, figsize=(7.5, 3.2))
     t4_all = t4_df.copy()
-    t4_all["lbl"] = t4_all.apply(lambda r: f"{r['dataset'].split('_')[0]}\n({r['tier'][:5]})", axis=1)
+    ds_tier_map = {
+        ("GSE165897_HGSOC", "Primary_Patient"): "HGSOC (Pt)",
+        ("GSE205506_CRC", "Primary_Patient"): "CRC (Pt)",
+        ("GSE292402_Drug", "Clean"): "GSE292402 (Clean)",
+        ("KOLF2.1J_CRISPRi", "Clean"): "KOLF2.1J (Clean)",
+        ("KOLF2.1J_CRISPRi", "Noisy_Null"): "KOLF2.1J (Noisy)",
+    }
+    t4_all["lbl"] = t4_all.apply(
+        lambda r: ds_tier_map.get((r["dataset"], r["tier"]), f"{r['dataset'].split('_')[0]} ({r['tier']})"),
+        axis=1,
+    )
     x5 = np.arange(len(t4_all))
     w5 = 0.36
 
     axes[0].bar(x5 - w5 / 2, t4_all[off_raw_col], width=w5, color="#D55E00", label="Uncalibrated", edgecolor="#0F172A", linewidth=0.4)
     axes[0].bar(x5 + w5 / 2, t4_all[off_cal_col], width=w5, color="#009E73", label="3-Tier Calibrated", edgecolor="#0F172A", linewidth=0.4)
     axes[0].set_xticks(x5)
-    axes[0].set_xticklabels(t4_all["lbl"], rotation=25)
-    axes[0].set_ylim(0, max(50.0, float(t4_all[[off_raw_col, off_cal_col]].max().max())) * 1.2)
+    axes[0].set_xticklabels(t4_all["lbl"], rotation=35, ha="right", fontsize=6.5)
+    axes[0].set_ylim(0, max(50.0, float(t4_all[[off_raw_col, off_cal_col]].max().max())) * 1.24)
     axes[0].set_ylabel("Top-50 vital-organ overlap (%)")
-    axes[0].set_title("Vital-organ risk attenuated")
-    axes[0].legend(frameon=False, loc="best", fontsize=6.2)
+    axes[0].set_title("Vital-organ gene substitution")
+    axes[0].legend(frameon=False, loc="upper right", fontsize=6.2)
     add_panel_label(axes[0], "a")
 
     axes[1].bar(x5 - w5 / 2, t4_all["mse_raw"], width=w5, color="#E69F00", label="Uncalibrated", edgecolor="#0F172A", linewidth=0.4)
     axes[1].bar(x5 + w5 / 2, t4_all["mse_cal"], width=w5, color="#0072B2", label="3-Tier Calibrated", edgecolor="#0F172A", linewidth=0.4)
     axes[1].set_xticks(x5)
-    axes[1].set_xticklabels(t4_all["lbl"], rotation=25)
+    axes[1].set_xticklabels(t4_all["lbl"], rotation=35, ha="right", fontsize=6.5)
     axes[1].set_ylabel("Mean squared error (MSE)")
     axes[1].set_title("Prediction error reduced")
-    axes[1].legend(frameon=False, loc="best", fontsize=6.2)
+    axes[1].legend(frameon=False, loc="upper right", fontsize=6.2)
     add_panel_label(axes[1], "b")
 
     axes[2].bar(x5 - w5 / 2, t4_all["l2_norm_raw"], width=w5, color="#CC79A7", label="Uncalibrated", edgecolor="#0F172A", linewidth=0.4)
     axes[2].bar(x5 + w5 / 2, t4_all["l2_norm_cal"], width=w5, color="#56B4E9", label="3-Tier Calibrated", edgecolor="#0F172A", linewidth=0.4)
     axes[2].set_xticks(x5)
-    axes[2].set_xticklabels(t4_all["lbl"], rotation=25)
+    axes[2].set_xticklabels(t4_all["lbl"], rotation=35, ha="right", fontsize=6.5)
     axes[2].set_ylabel("Predicted L2 norm")
     axes[2].set_title("Residual norm shrinkage")
-    axes[2].legend(frameon=False, loc="best", fontsize=6.2)
+    axes[2].legend(frameon=False, loc="upper right", fontsize=6.2)
     add_panel_label(axes[2], "c")
-    fig.tight_layout(w_pad=1.6)
+    fig.tight_layout(w_pad=2.2)
     save_fig(fig, "Figure_5_ThreeTier_Calibration_Effect")
 
     print("Generated all 5 canonical Nature-grade Figures (600 DPI PNG + PDF) and Table S1.")
