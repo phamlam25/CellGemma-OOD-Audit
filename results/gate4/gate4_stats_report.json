@@ -1713,5 +1713,5 @@
       }
     ]
   },
-  "gate3b_permuted_mechanistic_note": "In gate3b_masked_permuted_raw.csv (Kaggle GPU run), Permuted shuffled gene labels in the Stage-1 prompt, causing Stage-1 Spearman r to collapse toward zero, while Stage-2 reconstruction used the unpermuted Mean_Global_Prior baseline—demonstrating that Stage-2 performance is anchored to the static Mean_Global_Prior. src/03_gate3b_text_leakage_mode_collapse.py has been updated to also permute ctrl_used/base_used in future runs."
+  "gate3b_permuted_mechanistic_note": "In gate3b_masked_permuted_raw.csv (Kaggle GPU run), Permuted shuffled gene labels in the Stage-1 prompt, causing Stage-1 Spearman r to collapse toward zero, while Stage-2 reconstruction used the unpermuted Mean_Global_Prior baseline, demonstrating that Stage-2 performance is anchored to the static Mean_Global_Prior. src/03_gate3b_text_leakage_mode_collapse.py has been updated to also permute ctrl_used/base_used in future runs."
 }

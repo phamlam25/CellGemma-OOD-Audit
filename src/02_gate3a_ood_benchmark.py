@@ -383,11 +383,31 @@ def main() -> None:
     eval_units = prepare_eval_units(cellgemma_vocab, decoders)
     log_msg(f"Total independent evaluation units prepared: {len(eval_units)}")
 
-    # 1. Geneformer embeddings with strict dictionary filtering
+    # 1. Geneformer embeddings with strict dictionary filtering (HGNC-to-Ensembl via mygene)
+    import mygene
+
     gf_files = list_repo_files("ctheodoris/Geneformer")
-    tok_pkl = next(f for f in gf_files if "token_dictionary" in f and f.endswith(".pkl"))
+    tok_pkl = next(
+        (f for f in gf_files if "token_dictionary_gc104M" in f and f.endswith(".pkl")),
+        next(f for f in gf_files if "token_dictionary" in f and f.endswith(".pkl")),
+    )
     with open(hf_hub_download("ctheodoris/Geneformer", tok_pkl), "rb") as f:
         gf_dict = pickle.load(f)
+    all_symbols = sorted({g for u in eval_units for g in u["var_names"]})
+    mg = mygene.MyGeneInfo()
+    res_mg = mg.querymany(all_symbols, scopes="symbol", fields="ensembl.gene", species="human", verbose=False)
+    sym_to_ens = {}
+    for item in res_mg:
+        q = str(item.get("query", "")).upper()
+        ens = item.get("ensembl")
+        if isinstance(ens, list) and ens:
+            ens_id = ens[0].get("gene")
+        elif isinstance(ens, dict):
+            ens_id = ens.get("gene")
+        else:
+            ens_id = None
+        if q and ens_id and ens_id in gf_dict and q not in sym_to_ens:
+            sym_to_ens[q] = int(gf_dict[ens_id])
     gf_model = AutoModel.from_pretrained("ctheodoris/Geneformer").to("cuda:0").eval()
     max_seq = min(512, int(getattr(gf_model.config, "max_position_embeddings", 2048)))
 
@@ -402,7 +422,11 @@ def main() -> None:
                 c_vec[vlist.index(tg)] = 0.0
         unit_ctrl_for_gf[u["global_idx"]] = c_vec
         ranked_all = [vlist[k] for k in np.argsort(c_vec)[::-1] if c_vec[k] > 0]
-        valid_ids = [int(gf_dict[g]) for g in ranked_all if g in gf_dict][:max_seq]
+        valid_ids = [
+            sym_to_ens[g] if g in sym_to_ens else int(gf_dict[g])
+            for g in ranked_all
+            if (g in sym_to_ens or g in gf_dict)
+        ][:max_seq]
         if not valid_ids:
             valid_ids = [int(next(iter(gf_dict.values())))]
         t_in = torch.tensor([valid_ids], dtype=torch.long, device="cuda:0")
@@ -435,13 +459,13 @@ def main() -> None:
             ms_vec = Y_obs[tr].mean(axis=0)
             ms_preds[te] = ms_vec
 
-            X_g_tr = np.column_stack([X_ctrl[tr].mean(axis=0), mean_vec])
+            X_g_tr = X_ctrl[tr].mean(axis=0).reshape(-1, 1)
             r_mod = Ridge(alpha=10.0).fit(X_g_tr, ms_vec)
             l_mod = LGBMRegressor(n_estimators=100, random_state=SEED, verbose=-1).fit(X_g_tr, ms_vec)
             gf_mod = Ridge(alpha=1.0).fit(E_gf[tr], Y_obs[tr])
 
             for ti in te:
-                X_g_te = np.column_stack([X_ctrl[ti], mean_vec])
+                X_g_te = X_ctrl[ti].reshape(-1, 1)
                 ridge_preds[ti] = r_mod.predict(X_g_te)
                 lgbm_preds[ti] = l_mod.predict(X_g_te)
                 gf_preds[ti] = gf_mod.predict(E_gf[ti:ti + 1]).ravel()

@@ -5,14 +5,14 @@
 - **OSF Preregistration:** https://osf.io/cp2zt/overview
 - **bioRxiv Preprint:** https://doi.org/10.64898/2026.12.06.771668
 - **Main Manuscript:** `01_Manuscript_CellGemma_Audit.docx` | `01_Manuscript_CellGemma_Audit.pdf`
-- **Supplementary SAP & SOP:** `Supplementary_Note_1_SAP_and_SOP.pdf` (source: `doc/Supplementary_Note_1_SAP_and_SOP.pdf`)
+- **Supplementary SAP & SOP:** `Supplementary_Note_1_SAP_and_SOP.pdf`
 
 ## Repository Architecture
 
 - `src/`: Canonical, modular Python execution scripts implementing `GATE 1` through `GATE 4`, Nature-grade figure/table synthesis (`01` through `05`), and publication Excel formatting (`excel_table_formatter.py`).
 - `notebooks/`: Literate statistical audit vignette (`CellGemma_OOD_Audit_Vignette.Rmd`) rendered with `R 4.5.0`.
 - `results/`: Summary audit outputs (`gate3a/`, `gate3b/`, `gate4/`), including `Table_1` through `Table_4`, `Table_S1` (`.csv` and formatted `.xlsx`), `gate4_stats_report.json`, and `600 DPI` multi-panel `Figure_1` through `Figure_5` (`.png` and `.pdf`). Large `.h5ad` intermediate checkpoints remain on Kaggle (`liamed25/cellgemma-audit-gate-1-2-final`) and are excluded via `.gitignore`.
-- `doc/`: Preregistered Statistical Analysis Plan (SAP) and Standard Operating Procedure (SOP) (`Supplementary_Note_1_SAP_and_SOP.pdf`) and PRISMA 2020 OOD screening log (`PRISMA_OOD_Search_Log.csv`).
+- `Supplementary_Data_1_PRISMA_OOD_Search_Log.csv`: PRISMA 2020 OOD screening log.
 
 ## Environment Setup
 
