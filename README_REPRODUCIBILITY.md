@@ -1,6 +1,6 @@
 # Reproducibility and Execution Guide: CellGemma OOD Audit
 
-**Study:** *Out-of-distribution audit and post-hoc calibration of the CellGemma single-cell foundation model*  
+**Study:** *Mechanistic out-of-distribution audit of static-prior anchoring and post-hoc calibration in CellGemma*  
 **Authors:** Pham The Lam (`0009-0003-4031-2690`), Nguyen Dinh Ky (`0009-0005-4148-2338`), Dang Dinh Phuc Duy (`0009-0008-7284-8752`), Nguyen Dang Linh Chi (`0009-0003-4110-9352`), and Pham Cam Phuong (`0000-0002-4342-0959`; Bach Mai Hospital, Hanoi Medical University, and VNU University of Medicine and Pharmacy)  
 **Preregistration:** https://osf.io/cp2zt/overview | **Random Seed:** `42`
 

@@ -1,5 +1,5 @@
 ---
-title: "Out-of-Distribution Audit and Post-Hoc Calibration of the CellGemma Foundation Model"
+title: "Mechanistic out-of-distribution audit of static-prior anchoring and post-hoc calibration in CellGemma"
 subtitle: "Reproducible Statistical Vignette and Pipeline Verification"
 author: "Pham The Lam, Nguyen Dinh Ky, Dang Dinh Phuc Duy, Nguyen Dang Linh Chi, and Pham Cam Phuong (Bach Mai Hospital, Hanoi Medical University, and VNU University of Medicine and Pharmacy)"
 date: "December 2026"
