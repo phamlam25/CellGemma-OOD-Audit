@@ -1,7 +1,7 @@
 ---
 title: "Out-of-Distribution Audit and Post-Hoc Calibration of the CellGemma Foundation Model"
 subtitle: "Reproducible Statistical Vignette and Pipeline Verification"
-author: "Pham The Lam, Nguyen Dinh Ky, Dang Dinh Phuc Duy, Nguyen Dang Linh Chi, Pham Cam Phuong (Hanoi Medical University & Bach Mai Hospital)"
+author: "Pham The Lam, Nguyen Dinh Ky, Dang Dinh Phuc Duy, Nguyen Dang Linh Chi, and Pham Cam Phuong (Bach Mai Hospital, Hanoi Medical University, and VNU University of Medicine and Pharmacy)"
 date: "December 2026"
 output:
   html_document:
@@ -32,7 +32,7 @@ Stage-1 autoregressively generates signed residual tokens ($+\text{GENE}$, $-\te
 
 $$\hat{\Delta}_u = (\mathbf{b}_u + \mathbf{r}_u^{\text{S2}}) - \mathbf{c}_u$$
 
-To calibrate cross-assay scale and attenuate stochastic hallucination using solely test-time observable quantities and out-of-fold training splits, let $J_u = \frac{|S_u^{(1)} \cap S_u^{(2)}|}{|S_u^{(1)} \cup S_u^{(2)}|}$ denote the Jaccard self-consistency across two independent stochastic draws ($T = 0.7$). Within 5-fold cross-validation, non-negative L2-regularized weights $(\hat{\alpha}_1, \hat{\alpha}_2) \ge 0$ are estimated on training folds and combined with vital-organ specificity attenuation ($\eta = 0.10$ on the 50% filter split $\mathcal{V}_{\text{filter}}$ of non-housekeeping top-quartile `Tabula Sapiens` heart, lung, liver, and kidney genes, evaluated on the disjoint held-out split $\mathcal{V}_{\text{eval}}$):
+To calibrate cross-assay scale and attenuate stochastic hallucination using solely test-time observable quantities and out-of-fold training splits, let $J_u = \frac{|S_u^{(1)} \cap S_u^{(2)}|}{|S_u^{(1)} \cup S_u^{(2)}|}$ denote the Jaccard self-consistency across two independent stochastic draws ($T = 0.7$). Within 5-fold cross-validation, non-negative L2-regularized weights $(\hat{\alpha}_1, \hat{\alpha}_2) \ge 0$ are estimated on training folds and combined with vital-organ specificity attenuation ($\eta = 0.10$ on a deterministic 50/50 split, `seed = 42`, of non-housekeeping top-quartile `Tabula Sapiens` heart, lung, liver, and kidney genes $\mathcal{V} = \mathcal{V}_{\text{filter}} \sqcup \mathcal{V}_{\text{eval}}$, where $\mathcal{V}_{\text{filter}}$ is used for attenuation and $\mathcal{V}_{\text{eval}}$ is held out for evaluation):
 
 $$\tilde{\Delta}_{u,g} = \begin{cases} \eta \left(\hat{\alpha}_1 m_{d,g} + \hat{\alpha}_2 J_u r_{u,g}^{\text{S2}}\right) & \text{if } g \in \mathcal{V}_{\text{filter}} \text{ and } \hat{\alpha}_1 m_{d,g} + \hat{\alpha}_2 J_u r_{u,g}^{\text{S2}} > 0 \\ \hat{\alpha}_1 m_{d,g} + \hat{\alpha}_2 J_u r_{u,g}^{\text{S2}} & \text{otherwise.} \end{cases}$$
 
@@ -88,7 +88,7 @@ knitr::include_graphics(file.path(gate4_dir, "Figure_5_ThreeTier_Calibration_Eff
 
 ```{r tables1}
 ts1 <- read.csv(file.path(gate4_dir, "Table_S1_Paired_Wilcoxon_Bootstrap_FDR.csv"))
-knitr::kable(ts1, digits = 4, caption = "Supplementary Table 1. Paired two-sided Wilcoxon signed-rank tests, 1,000-iteration bootstrap 95% confidence intervals, and Benjamini-Hochberg FDR.")
+knitr::kable(ts1, digits = 4, caption = "Supplementary Table 4 (Table S1). Paired two-sided Wilcoxon signed-rank tests, 1,000-iteration bootstrap 95% confidence intervals, and Benjamini-Hochberg FDR.")
 ```
 
 # Session Information

@@ -2,107 +2,132 @@
   "mode_collapse": [
     {
       "n_distinct_conditions": 39,
-      "mean_pairwise_cosine": 0.0458,
-      "within_dataset_mean_cosine": 0.1213,
-      "median_pairwise_cosine": 0.0093,
-      "mean_pairwise_jaccard": 0.0324,
-      "token_shannon_entropy_bits": 11.8522
+      "mean_pairwise_cosine": 0.0257,
+      "within_dataset_mean_cosine": 0.086,
+      "median_pairwise_cosine": 0.0005,
+      "mean_pairwise_jaccard": 0.0177,
+      "token_shannon_entropy_bits": 12.1402,
+      "mean_draw_self_consistency_jaccard": 0.1121
     }
   ],
   "text_leakage_summary": [
     {
       "dataset": "GSE165897_HGSOC",
       "condition": "Masked",
-      "spearman_r": 0.0208,
-      "direction_acc_top100": 5.0909,
-      "delta_spearman_vs_std": -0.0002,
-      "delta_dir_vs_std": 12.1818
+      "spearman_r": 0.1052,
+      "direction_acc_top100": 54.2727,
+      "stage1_spearman_r": 0.0285,
+      "stage1_direction_acc_top100": 12.4545,
+      "delta_spearman_vs_std": -0.0017,
+      "delta_dir_vs_std": -2.0
     },
     {
       "dataset": "GSE165897_HGSOC",
       "condition": "Permuted",
-      "spearman_r": -0.003,
-      "direction_acc_top100": 3.5455,
-      "delta_spearman_vs_std": 0.0236,
-      "delta_dir_vs_std": 13.7273
+      "spearman_r": 0.1027,
+      "direction_acc_top100": 54.0,
+      "stage1_spearman_r": 0.0008,
+      "stage1_direction_acc_top100": 4.6364,
+      "delta_spearman_vs_std": -0.0041,
+      "delta_dir_vs_std": -2.2727
     },
     {
       "dataset": "GSE165897_HGSOC",
       "condition": "Standard",
-      "spearman_r": 0.0207,
-      "direction_acc_top100": 17.2727,
+      "spearman_r": 0.1069,
+      "direction_acc_top100": 56.2727,
+      "stage1_spearman_r": 0.0433,
+      "stage1_direction_acc_top100": 21.2727,
       "delta_spearman_vs_std": 0.0,
       "delta_dir_vs_std": 0.0
     },
     {
       "dataset": "GSE205506_CRC",
       "condition": "Masked",
-      "spearman_r": -0.0029,
-      "direction_acc_top100": 5.0,
-      "delta_spearman_vs_std": -0.0042,
-      "delta_dir_vs_std": 8.0
+      "spearman_r": -0.0428,
+      "direction_acc_top100": 38.125,
+      "stage1_spearman_r": 0.0011,
+      "stage1_direction_acc_top100": 5.875,
+      "delta_spearman_vs_std": -0.0006,
+      "delta_dir_vs_std": 0.5
     },
     {
       "dataset": "GSE205506_CRC",
       "condition": "Permuted",
-      "spearman_r": 0.0185,
-      "direction_acc_top100": 14.125,
-      "delta_spearman_vs_std": -0.0256,
-      "delta_dir_vs_std": -1.125
+      "spearman_r": -0.0439,
+      "direction_acc_top100": 37.625,
+      "stage1_spearman_r": -0.0056,
+      "stage1_direction_acc_top100": 2.875,
+      "delta_spearman_vs_std": -0.0017,
+      "delta_dir_vs_std": 0.0
     },
     {
       "dataset": "GSE205506_CRC",
       "condition": "Standard",
-      "spearman_r": -0.0071,
-      "direction_acc_top100": 13.0,
+      "spearman_r": -0.0422,
+      "direction_acc_top100": 37.625,
+      "stage1_spearman_r": 0.0141,
+      "stage1_direction_acc_top100": 5.375,
       "delta_spearman_vs_std": 0.0,
       "delta_dir_vs_std": 0.0
     },
     {
       "dataset": "GSE292402_Drug",
       "condition": "Masked",
-      "spearman_r": 0.0064,
-      "direction_acc_top100": 6.75,
-      "delta_spearman_vs_std": 0.0236,
-      "delta_dir_vs_std": -0.75
+      "spearman_r": -0.0193,
+      "direction_acc_top100": 59.75,
+      "stage1_spearman_r": 0.0546,
+      "stage1_direction_acc_top100": 15.25,
+      "delta_spearman_vs_std": 0.0048,
+      "delta_dir_vs_std": 0.0
     },
     {
       "dataset": "GSE292402_Drug",
       "condition": "Permuted",
-      "spearman_r": 0.0488,
-      "direction_acc_top100": 14.0,
-      "delta_spearman_vs_std": -0.0188,
-      "delta_dir_vs_std": -8.0
+      "spearman_r": -0.0273,
+      "direction_acc_top100": 56.5,
+      "stage1_spearman_r": 0.0092,
+      "stage1_direction_acc_top100": 1.75,
+      "delta_spearman_vs_std": -0.0032,
+      "delta_dir_vs_std": -3.25
     },
     {
       "dataset": "GSE292402_Drug",
       "condition": "Standard",
-      "spearman_r": 0.03,
-      "direction_acc_top100": 6.0,
+      "spearman_r": -0.0241,
+      "direction_acc_top100": 59.75,
+      "stage1_spearman_r": 0.0201,
+      "stage1_direction_acc_top100": 8.5,
       "delta_spearman_vs_std": 0.0,
       "delta_dir_vs_std": 0.0
     },
     {
       "dataset": "KOLF2.1J_CRISPRi",
       "condition": "Masked",
-      "spearman_r": 0.0394,
-      "direction_acc_top100": 7.875,
-      "delta_spearman_vs_std": -0.011,
-      "delta_dir_vs_std": -3.625
+      "spearman_r": 0.129,
+      "direction_acc_top100": 65.5,
+      "stage1_spearman_r": 0.0245,
+      "stage1_direction_acc_top100": 7.6875,
+      "delta_spearman_vs_std": 0.0005,
+      "delta_dir_vs_std": -0.25
     },
     {
       "dataset": "KOLF2.1J_CRISPRi",
       "condition": "Permuted",
-      "spearman_r": 0.0196,
-      "direction_acc_top100": 4.4375,
-      "delta_spearman_vs_std": 0.0089,
-      "delta_dir_vs_std": -0.1875
+      "spearman_r": 0.1289,
+      "direction_acc_top100": 65.125,
+      "stage1_spearman_r": -0.0049,
+      "stage1_direction_acc_top100": 1.5,
+      "delta_spearman_vs_std": 0.0005,
+      "delta_dir_vs_std": -0.625
     },
     {
       "dataset": "KOLF2.1J_CRISPRi",
       "condition": "Standard",
-      "spearman_r": 0.0284,
-      "direction_acc_top100": 4.25,
+      "spearman_r": 0.1285,
+      "direction_acc_top100": 65.75,
+      "stage1_spearman_r": 0.0369,
+      "stage1_direction_acc_top100": 7.6875,
       "delta_spearman_vs_std": 0.0,
       "delta_dir_vs_std": 0.0
     }

@@ -1,15 +1,29 @@
 {
   "n_units": 63,
   "models": [
+    "Baseline_RegressionToMean",
     "CellGemma",
     "CellGemma_Stage1",
     "Geneformer",
     "LightGBM",
+    "Mean_Global_Prior",
     "Mean_Shift",
     "Ridge",
     "Zero_change"
   ],
   "summary_by_dataset": [
+    {
+      "dataset": "GSE165897_HGSOC",
+      "tier": "Primary_Patient",
+      "model": "Baseline_RegressionToMean",
+      "spearman_r": 0.2532,
+      "pearson_r": 0.1826,
+      "mse": 0.1064,
+      "direction_acc_top100": 60.1818,
+      "precision_at_20": 0.0409,
+      "auroc_top100": 0.915,
+      "pred_l2_norm": 43.9987
+    },
     {
       "dataset": "GSE165897_HGSOC",
       "tier": "Primary_Patient",
@@ -26,37 +40,49 @@
       "dataset": "GSE165897_HGSOC",
       "tier": "Primary_Patient",
       "model": "CellGemma_Stage1",
-      "spearman_r": 0.0419,
-      "pearson_r": 0.1048,
-      "mse": 0.0083,
-      "direction_acc_top100": 14.5455,
-      "precision_at_20": 0.0955,
-      "auroc_top100": 0.5863,
-      "pred_l2_norm": 8.4559
+      "spearman_r": 0.0433,
+      "pearson_r": 0.1297,
+      "mse": 0.0049,
+      "direction_acc_top100": 21.2727,
+      "precision_at_20": 0.1182,
+      "auroc_top100": 0.6312,
+      "pred_l2_norm": 2.4103
     },
     {
       "dataset": "GSE165897_HGSOC",
       "tier": "Primary_Patient",
       "model": "Geneformer",
-      "spearman_r": 0.1215,
-      "pearson_r": 0.1567,
-      "mse": 0.0053,
-      "direction_acc_top100": 61.9091,
-      "precision_at_20": 0.1727,
-      "auroc_top100": 0.9295,
-      "pred_l2_norm": 3.7149
+      "spearman_r": 0.1706,
+      "pearson_r": 0.2225,
+      "mse": 0.0054,
+      "direction_acc_top100": 63.3636,
+      "precision_at_20": 0.1182,
+      "auroc_top100": 0.9312,
+      "pred_l2_norm": 7.1099
     },
     {
       "dataset": "GSE165897_HGSOC",
       "tier": "Primary_Patient",
       "model": "LightGBM",
-      "spearman_r": 0.2368,
-      "pearson_r": 0.1525,
-      "mse": 0.0049,
-      "direction_acc_top100": 53.5455,
-      "precision_at_20": 0.0409,
-      "auroc_top100": 0.9003,
-      "pred_l2_norm": 1.8263
+      "spearman_r": 0.2418,
+      "pearson_r": 0.1779,
+      "mse": 0.0048,
+      "direction_acc_top100": 54.3636,
+      "precision_at_20": 0.0273,
+      "auroc_top100": 0.871,
+      "pred_l2_norm": 1.4005
+    },
+    {
+      "dataset": "GSE165897_HGSOC",
+      "tier": "Primary_Patient",
+      "model": "Mean_Global_Prior",
+      "spearman_r": 0.1035,
+      "pearson_r": 0.0674,
+      "mse": 0.0058,
+      "direction_acc_top100": 53.8182,
+      "precision_at_20": 0.0364,
+      "auroc_top100": 0.8521,
+      "pred_l2_norm": 5.1024
     },
     {
       "dataset": "GSE165897_HGSOC",
@@ -74,13 +100,13 @@
       "dataset": "GSE165897_HGSOC",
       "tier": "Primary_Patient",
       "model": "Ridge",
-      "spearman_r": 0.1814,
-      "pearson_r": 0.1434,
+      "spearman_r": 0.2532,
+      "pearson_r": 0.1826,
       "mse": 0.0049,
-      "direction_acc_top100": 58.1818,
-      "precision_at_20": 0.0364,
-      "auroc_top100": 0.9039,
-      "pred_l2_norm": 1.0726
+      "direction_acc_top100": 56.7273,
+      "precision_at_20": 0.0409,
+      "auroc_top100": 0.9611,
+      "pred_l2_norm": 0.991
     },
     {
       "dataset": "GSE165897_HGSOC",
@@ -93,6 +119,18 @@
       "precision_at_20": 0.0,
       "auroc_top100": 0.5,
       "pred_l2_norm": 0.0
+    },
+    {
+      "dataset": "GSE205506_CRC",
+      "tier": "Primary_Patient",
+      "model": "Baseline_RegressionToMean",
+      "spearman_r": -0.04,
+      "pearson_r": -0.1474,
+      "mse": 0.0938,
+      "direction_acc_top100": 28.25,
+      "precision_at_20": 0.0312,
+      "auroc_top100": 0.8222,
+      "pred_l2_norm": 38.3284
     },
     {
       "dataset": "GSE205506_CRC",
@@ -110,37 +148,49 @@
       "dataset": "GSE205506_CRC",
       "tier": "Primary_Patient",
       "model": "CellGemma_Stage1",
-      "spearman_r": 0.0144,
-      "pearson_r": 0.0188,
-      "mse": 0.0126,
-      "direction_acc_top100": 5.25,
-      "precision_at_20": 0.0312,
-      "auroc_top100": 0.5306,
-      "pred_l2_norm": 5.5531
+      "spearman_r": 0.0141,
+      "pearson_r": 0.0199,
+      "mse": 0.0106,
+      "direction_acc_top100": 5.375,
+      "precision_at_20": 0.025,
+      "auroc_top100": 0.5318,
+      "pred_l2_norm": 1.6882
     },
     {
       "dataset": "GSE205506_CRC",
       "tier": "Primary_Patient",
       "model": "Geneformer",
-      "spearman_r": 0.285,
-      "pearson_r": 0.422,
-      "mse": 0.0088,
-      "direction_acc_top100": 77.625,
-      "precision_at_20": 0.2312,
-      "auroc_top100": 0.9448,
-      "pred_l2_norm": 8.2694
+      "spearman_r": 0.3242,
+      "pearson_r": 0.4855,
+      "mse": 0.01,
+      "direction_acc_top100": 82.625,
+      "precision_at_20": 0.3125,
+      "auroc_top100": 0.9547,
+      "pred_l2_norm": 11.8666
     },
     {
       "dataset": "GSE205506_CRC",
       "tier": "Primary_Patient",
       "model": "LightGBM",
-      "spearman_r": 0.0444,
-      "pearson_r": 0.1572,
+      "spearman_r": 0.039,
+      "pearson_r": 0.1465,
       "mse": 0.0102,
-      "direction_acc_top100": 79.875,
-      "precision_at_20": 0.0875,
-      "auroc_top100": 0.8899,
-      "pred_l2_norm": 3.9151
+      "direction_acc_top100": 84.0,
+      "precision_at_20": 0.0375,
+      "auroc_top100": 0.9111,
+      "pred_l2_norm": 3.4547
+    },
+    {
+      "dataset": "GSE205506_CRC",
+      "tier": "Primary_Patient",
+      "model": "Mean_Global_Prior",
+      "spearman_r": -0.0441,
+      "pearson_r": -0.0834,
+      "mse": 0.0127,
+      "direction_acc_top100": 36.5,
+      "precision_at_20": 0.0625,
+      "auroc_top100": 0.8384,
+      "pred_l2_norm": 5.1269
     },
     {
       "dataset": "GSE205506_CRC",
@@ -158,13 +208,13 @@
       "dataset": "GSE205506_CRC",
       "tier": "Primary_Patient",
       "model": "Ridge",
-      "spearman_r": 0.0355,
-      "pearson_r": 0.1422,
+      "spearman_r": 0.04,
+      "pearson_r": 0.1474,
       "mse": 0.0102,
       "direction_acc_top100": 84.0,
       "precision_at_20": 0.0312,
-      "auroc_top100": 0.9171,
-      "pred_l2_norm": 3.1876
+      "auroc_top100": 0.9226,
+      "pred_l2_norm": 3.1754
     },
     {
       "dataset": "GSE205506_CRC",
@@ -177,6 +227,18 @@
       "precision_at_20": 0.0,
       "auroc_top100": 0.5,
       "pred_l2_norm": 0.0
+    },
+    {
+      "dataset": "GSE292402_Drug",
+      "tier": "Clean",
+      "model": "Baseline_RegressionToMean",
+      "spearman_r": 0.1678,
+      "pearson_r": 0.047,
+      "mse": 0.1507,
+      "direction_acc_top100": 49.5,
+      "precision_at_20": 0.0625,
+      "auroc_top100": 0.9586,
+      "pred_l2_norm": 53.8786
     },
     {
       "dataset": "GSE292402_Drug",
@@ -194,13 +256,13 @@
       "dataset": "GSE292402_Drug",
       "tier": "Clean",
       "model": "CellGemma_Stage1",
-      "spearman_r": 0.0224,
-      "pearson_r": 0.0376,
-      "mse": 0.0066,
-      "direction_acc_top100": 6.5,
-      "precision_at_20": 0.0875,
-      "auroc_top100": 0.5379,
-      "pred_l2_norm": 9.0368
+      "spearman_r": 0.0201,
+      "pearson_r": 0.0648,
+      "mse": 0.003,
+      "direction_acc_top100": 8.5,
+      "precision_at_20": 0.075,
+      "auroc_top100": 0.5459,
+      "pred_l2_norm": 2.7395
     },
     {
       "dataset": "GSE292402_Drug",
@@ -218,13 +280,25 @@
       "dataset": "GSE292402_Drug",
       "tier": "Clean",
       "model": "LightGBM",
-      "spearman_r": 0.1108,
-      "pearson_r": 0.2014,
-      "mse": 0.0025,
-      "direction_acc_top100": 68.5,
-      "precision_at_20": 0.075,
-      "auroc_top100": 0.9384,
-      "pred_l2_norm": 1.8987
+      "spearman_r": 0.0898,
+      "pearson_r": 0.0179,
+      "mse": 0.0028,
+      "direction_acc_top100": 54.25,
+      "precision_at_20": 0.0,
+      "auroc_top100": 0.8846,
+      "pred_l2_norm": 1.096
+    },
+    {
+      "dataset": "GSE292402_Drug",
+      "tier": "Clean",
+      "model": "Mean_Global_Prior",
+      "spearman_r": -0.0272,
+      "pearson_r": 0.0359,
+      "mse": 0.0027,
+      "direction_acc_top100": 57.0,
+      "precision_at_20": 0.0875,
+      "auroc_top100": 0.8593,
+      "pred_l2_norm": 1.1491
     },
     {
       "dataset": "GSE292402_Drug",
@@ -242,13 +316,13 @@
       "dataset": "GSE292402_Drug",
       "tier": "Clean",
       "model": "Ridge",
-      "spearman_r": 0.0135,
-      "pearson_r": -0.1576,
+      "spearman_r": 0.0384,
+      "pearson_r": -0.1658,
       "mse": 0.0027,
-      "direction_acc_top100": 36.75,
-      "precision_at_20": 0.0875,
-      "auroc_top100": 0.6672,
-      "pred_l2_norm": 0.5682
+      "direction_acc_top100": 36.5,
+      "precision_at_20": 0.0625,
+      "auroc_top100": 0.6604,
+      "pred_l2_norm": 0.5664
     },
     {
       "dataset": "GSE292402_Drug",
@@ -258,9 +332,21 @@
       "pearson_r": 0.0,
       "mse": 0.0026,
       "direction_acc_top100": 0.0,
-      "precision_at_20": 0.1375,
+      "precision_at_20": 0.0,
       "auroc_top100": 0.5,
       "pred_l2_norm": 0.0
+    },
+    {
+      "dataset": "KOLF2.1J_CRISPRi",
+      "tier": "Clean",
+      "model": "Baseline_RegressionToMean",
+      "spearman_r": -0.0025,
+      "pearson_r": 0.0656,
+      "mse": 0.152,
+      "direction_acc_top100": 43.0625,
+      "precision_at_20": 0.0125,
+      "auroc_top100": 0.8323,
+      "pred_l2_norm": 53.3908
     },
     {
       "dataset": "KOLF2.1J_CRISPRi",
@@ -278,37 +364,49 @@
       "dataset": "KOLF2.1J_CRISPRi",
       "tier": "Clean",
       "model": "CellGemma_Stage1",
-      "spearman_r": 0.0292,
-      "pearson_r": 0.0483,
-      "mse": 0.0056,
-      "direction_acc_top100": 4.875,
+      "spearman_r": 0.0369,
+      "pearson_r": 0.0644,
+      "mse": 0.0016,
+      "direction_acc_top100": 7.6875,
       "precision_at_20": 0.0344,
-      "auroc_top100": 0.5236,
-      "pred_l2_norm": 9.1308
+      "auroc_top100": 0.5355,
+      "pred_l2_norm": 2.6368
     },
     {
       "dataset": "KOLF2.1J_CRISPRi",
       "tier": "Clean",
       "model": "Geneformer",
-      "spearman_r": 0.2384,
-      "pearson_r": 0.3612,
+      "spearman_r": 0.2312,
+      "pearson_r": 0.354,
       "mse": 0.0012,
-      "direction_acc_top100": 85.125,
-      "precision_at_20": 0.1969,
-      "auroc_top100": 0.8908,
-      "pred_l2_norm": 1.7169
+      "direction_acc_top100": 84.625,
+      "precision_at_20": 0.1938,
+      "auroc_top100": 0.8923,
+      "pred_l2_norm": 1.7606
     },
     {
       "dataset": "KOLF2.1J_CRISPRi",
       "tier": "Clean",
       "model": "LightGBM",
-      "spearman_r": 0.147,
-      "pearson_r": 0.2582,
+      "spearman_r": 0.0546,
+      "pearson_r": 0.1156,
       "mse": 0.0013,
-      "direction_acc_top100": 80.3125,
-      "precision_at_20": 0.1,
-      "auroc_top100": 0.8726,
-      "pred_l2_norm": 0.9019
+      "direction_acc_top100": 69.0625,
+      "precision_at_20": 0.0125,
+      "auroc_top100": 0.7675,
+      "pred_l2_norm": 0.5439
+    },
+    {
+      "dataset": "KOLF2.1J_CRISPRi",
+      "tier": "Clean",
+      "model": "Mean_Global_Prior",
+      "spearman_r": 0.1307,
+      "pearson_r": 0.1693,
+      "mse": 0.0014,
+      "direction_acc_top100": 65.3125,
+      "precision_at_20": 0.075,
+      "auroc_top100": 0.7035,
+      "pred_l2_norm": 1.7933
     },
     {
       "dataset": "KOLF2.1J_CRISPRi",
@@ -326,13 +424,13 @@
       "dataset": "KOLF2.1J_CRISPRi",
       "tier": "Clean",
       "model": "Ridge",
-      "spearman_r": 0.0971,
-      "pearson_r": 0.1587,
+      "spearman_r": -0.0025,
+      "pearson_r": 0.0656,
       "mse": 0.0013,
-      "direction_acc_top100": 75.625,
-      "precision_at_20": 0.0406,
-      "auroc_top100": 0.3878,
-      "pred_l2_norm": 0.3482
+      "direction_acc_top100": 68.125,
+      "precision_at_20": 0.0125,
+      "auroc_top100": 0.172,
+      "pred_l2_norm": 0.3261
     },
     {
       "dataset": "KOLF2.1J_CRISPRi",
@@ -345,6 +443,18 @@
       "precision_at_20": 0.0,
       "auroc_top100": 0.5,
       "pred_l2_norm": 0.0
+    },
+    {
+      "dataset": "KOLF2.1J_CRISPRi",
+      "tier": "Noisy_Null",
+      "model": "Baseline_RegressionToMean",
+      "spearman_r": -0.0307,
+      "pearson_r": -0.0056,
+      "mse": 0.1537,
+      "direction_acc_top100": 33.5,
+      "precision_at_20": 0.0104,
+      "auroc_top100": 0.7997,
+      "pred_l2_norm": 53.3908
     },
     {
       "dataset": "KOLF2.1J_CRISPRi",
@@ -362,37 +472,49 @@
       "dataset": "KOLF2.1J_CRISPRi",
       "tier": "Noisy_Null",
       "model": "CellGemma_Stage1",
-      "spearman_r": 0.0104,
-      "pearson_r": 0.0156,
-      "mse": 0.0052,
-      "direction_acc_top100": 1.2917,
+      "spearman_r": 0.0129,
+      "pearson_r": 0.0218,
+      "mse": 0.0013,
+      "direction_acc_top100": 2.6667,
       "precision_at_20": 0.0042,
-      "auroc_top100": 0.5032,
-      "pred_l2_norm": 8.7608
+      "auroc_top100": 0.5103,
+      "pred_l2_norm": 2.4824
     },
     {
       "dataset": "KOLF2.1J_CRISPRi",
       "tier": "Noisy_Null",
       "model": "Geneformer",
-      "spearman_r": 0.1721,
-      "pearson_r": 0.2586,
+      "spearman_r": 0.1688,
+      "pearson_r": 0.2542,
       "mse": 0.001,
-      "direction_acc_top100": 79.7917,
-      "precision_at_20": 0.1583,
-      "auroc_top100": 0.8604,
-      "pred_l2_norm": 1.7171
+      "direction_acc_top100": 79.0833,
+      "precision_at_20": 0.1562,
+      "auroc_top100": 0.8574,
+      "pred_l2_norm": 1.7649
     },
     {
       "dataset": "KOLF2.1J_CRISPRi",
       "tier": "Noisy_Null",
       "model": "LightGBM",
-      "spearman_r": 0.085,
-      "pearson_r": 0.1553,
+      "spearman_r": 0.0501,
+      "pearson_r": 0.0772,
       "mse": 0.001,
-      "direction_acc_top100": 73.0417,
-      "precision_at_20": 0.0542,
-      "auroc_top100": 0.8195,
-      "pred_l2_norm": 0.8988
+      "direction_acc_top100": 65.2083,
+      "precision_at_20": 0.0021,
+      "auroc_top100": 0.7593,
+      "pred_l2_norm": 0.5401
+    },
+    {
+      "dataset": "KOLF2.1J_CRISPRi",
+      "tier": "Noisy_Null",
+      "model": "Mean_Global_Prior",
+      "spearman_r": 0.0527,
+      "pearson_r": 0.0708,
+      "mse": 0.0011,
+      "direction_acc_top100": 62.5833,
+      "precision_at_20": 0.0229,
+      "auroc_top100": 0.6937,
+      "pred_l2_norm": 1.7933
     },
     {
       "dataset": "KOLF2.1J_CRISPRi",
@@ -410,13 +532,13 @@
       "dataset": "KOLF2.1J_CRISPRi",
       "tier": "Noisy_Null",
       "model": "Ridge",
-      "spearman_r": 0.0174,
-      "pearson_r": 0.0447,
+      "spearman_r": -0.0307,
+      "pearson_r": -0.0056,
       "mse": 0.001,
-      "direction_acc_top100": 69.125,
-      "precision_at_20": 0.0042,
-      "auroc_top100": 0.2807,
-      "pred_l2_norm": 0.3456
+      "direction_acc_top100": 63.8333,
+      "precision_at_20": 0.0104,
+      "auroc_top100": 0.1109,
+      "pred_l2_norm": 0.3234
     },
     {
       "dataset": "KOLF2.1J_CRISPRi",
@@ -426,7 +548,7 @@
       "pearson_r": 0.0,
       "mse": 0.001,
       "direction_acc_top100": 0.0,
-      "precision_at_20": 0.0063,
+      "precision_at_20": 0.0,
       "auroc_top100": 0.5,
       "pred_l2_norm": 0.0
     }

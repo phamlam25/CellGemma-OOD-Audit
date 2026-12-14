@@ -72,13 +72,8 @@ def main() -> None:
     abl_df = pd.read_csv(abl_path)
     col_df = pd.read_csv(col_path)
     t4_df = pd.read_csv(GATE4 / "Table_4_PatientSafety_Calibration.csv")
-    s1_df = pd.read_csv(GATE4 / "Table_S1_Paired_Wilcoxon_Bootstrap_FDR.csv")
-
-    s1_clean = s1_df.copy()
-    s1_clean["wilcoxon_p_fmt"] = s1_clean["wilcoxon_p"].map(lambda x: "< 0.0001" if x < 1e-4 else f"{x:.4f}")
-    s1_clean["fdr_bh_fmt"] = s1_clean["fdr_bh"].map(lambda x: "< 0.0001" if x < 1e-4 else f"{x:.4f}")
-    s1_clean.to_csv(GATE4 / "Table_S1_Paired_Wilcoxon_Bootstrap_FDR.csv", index=False)
-    s1_clean.to_excel(GATE4 / "Table_S1_Paired_Wilcoxon_Bootstrap_FDR.xlsx", index=False)
+    from excel_table_formatter import format_all_gate4_xlsx
+    format_all_gate4_xlsx(GATE4)
 
     fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.25), gridspec_kw={"width_ratios": [1.38, 1.0]})
     qc_plot = qc_df.copy()

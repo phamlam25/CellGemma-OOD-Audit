@@ -267,6 +267,13 @@ def main() -> None:
         q75_val = float(np.percentile(max_healthy_expr, 75))
         non_hk_idx = [g for g in max_healthy_expr.index if not g.startswith(("RPL", "RPS", "MT-"))]
         vital_high_genes = set(max_healthy_expr.loc[non_hk_idx][max_healthy_expr.loc[non_hk_idx] > q75_val].index)
+        # Deterministic 50/50 split (seed=42) into filter (Tier-3 attenuation) vs held-out evaluation sets
+        vital_sorted = sorted(vital_high_genes)
+        split_rng = np.random.default_rng(SEED)
+        perm_v = split_rng.permutation(len(vital_sorted))
+        half_v = len(vital_sorted) // 2
+        vital_filter_genes = {vital_sorted[idx_v] for idx_v in perm_v[:half_v]}
+        vital_eval_genes = {vital_sorted[idx_v] for idx_v in perm_v[half_v:]}
 
         ds_var_names = {}
         for fname, ds_key in [
@@ -285,7 +292,8 @@ def main() -> None:
         for ds_key in sorted(set(m["dataset"] for m in units_meta)):
             idxs = [i for i, m in enumerate(units_meta) if m["dataset"] == ds_key]
             vnames = ds_var_names[ds_key]
-            is_vital_high = np.array([g in vital_high_genes for g in vnames], dtype=bool)
+            is_vital_filter = np.array([g in vital_filter_genes for g in vnames], dtype=bool)
+            is_vital_eval = np.array([g in vital_eval_genes for g in vnames], dtype=bool)
             Y_obs = np.stack([obs_list[i].astype(float) for i in idxs])
             M_global = np.stack([mean_vec_list[i].astype(float) for i in idxs])
             R_s2 = np.stack([cg_res_list[i].astype(float) for i in idxs])
@@ -305,7 +313,7 @@ def main() -> None:
                 s1_v = cg_s1_list[orig_i].astype(float)
                 s2_raw = cg_s2_list[orig_i].astype(float)
                 cal_v = X_cal_oof[k].copy()
-                vital_pos_mask = (cal_v > 0) & is_vital_high
+                vital_pos_mask = (cal_v > 0) & is_vital_filter
                 cal_v[vital_pos_mask] *= 0.10
 
                 top100 = np.argsort(np.abs(obs_v))[::-1][:100]
@@ -319,8 +327,8 @@ def main() -> None:
                 nz50_cal = np.abs(cal_v[top50]) > 1e-9
                 sign_inv_cal = float(np.mean(np.sign(obs_v[top50][nz50_cal]) != np.sign(cal_v[top50][nz50_cal]))) * 100.0 if nz50_cal.sum() > 0 else np.nan
 
-                off_risk_raw = topk_up_overlap_pct(s2_raw, is_vital_high, k=50)
-                off_risk_cal = topk_up_overlap_pct(cal_v, is_vital_high, k=50)
+                off_risk_raw = topk_up_overlap_pct(s2_raw, is_vital_eval, k=50)
+                off_risk_cal = topk_up_overlap_pct(cal_v, is_vital_eval, k=50)
 
                 sp_raw = float(spearmanr(obs_v, s2_raw).statistic) if np.std(s2_raw) > 1e-12 else 0.0
                 sp_cal = float(spearmanr(obs_v, cal_v).statistic) if np.std(cal_v) > 1e-12 else 0.0
@@ -618,7 +626,9 @@ def main() -> None:
         ("Table_S1_Paired_Wilcoxon_Bootstrap_FDR", stat_df),
     ]:
         df_t.to_csv(OUT_DIR / f"{name}.csv", index=False)
-        df_t.to_excel(OUT_DIR / f"{name}.xlsx", index=False)
+
+    from excel_table_formatter import format_all_gate4_xlsx
+    format_all_gate4_xlsx(OUT_DIR)
 
     summary_json = {
         "table1_qc": table1.to_dict(orient="records"),

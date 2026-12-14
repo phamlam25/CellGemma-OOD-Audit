@@ -4,16 +4,15 @@
 - **Authors:** Pham The Lam (First & Corresponding Author, ORCID: `0009-0003-4031-2690`, `phamlam252k4@gmail.com`), Nguyen Dinh Ky (ORCID: `0009-0005-4148-2338`, `Dinhky271@gmail.com`), Dang Dinh Phuc Duy (ORCID: `0009-0008-7284-8752`, `phucduy1812005@gmail.com`), Nguyen Dang Linh Chi (ORCID: `0009-0003-4110-9352`, `nguyendanglinhchi1192006@gmail.com`), and Pham Cam Phuong (ORCID: `0000-0002-4342-0959`, `phamcamphuong@gmail.com`; Bach Mai Hospital, Hanoi Medical University, and VNU University of Medicine and Pharmacy)
 - **OSF Preregistration:** https://osf.io/cp2zt/overview
 - **bioRxiv Preprint:** https://doi.org/10.64898/2026.12.06.771668
-- **Main Manuscript:** `doc/05_Manuscript_CellGemma_Audit_Big4_v2.docx` | `doc/05_Manuscript_CellGemma_Audit_Big4_v2.pdf`
-- **Supplementary SAP & SOP:** `doc/09_SAP_and_SOP_CellGemma_Audit.docx` | `doc/09_SAP_and_SOP_CellGemma_Audit.pdf`
-- **Literate Audit Vignette (RPubs HTML):** `doc/07_Professor_RPubs_Style_Audit_Report.html`
+- **Main Manuscript:** `01_Manuscript_CellGemma_Audit.docx` | `01_Manuscript_CellGemma_Audit.pdf`
+- **Supplementary SAP & SOP:** `Supplementary_Note_1_SAP_and_SOP.pdf` (source: `doc/Supplementary_Note_1_SAP_and_SOP.pdf`)
 
 ## Repository Architecture
 
-- `src/`: Five canonical, modular Python execution scripts implementing `GATE 1` through `GATE 4` and Nature-grade figure/table synthesis (`01` through `05`).
+- `src/`: Canonical, modular Python execution scripts implementing `GATE 1` through `GATE 4`, Nature-grade figure/table synthesis (`01` through `05`), and publication Excel formatting (`excel_table_formatter.py`).
 - `notebooks/`: Literate statistical audit vignette (`CellGemma_OOD_Audit_Vignette.Rmd`) rendered with `R 4.5.0`.
-- `results/`: Summary audit outputs (`gate3a/`, `gate3b/`, `gate4/`), including `Table_1` through `Table_4`, `Table_S1` (`.csv` and `.xlsx`), `gate4_stats_report.json`, and `600 DPI` multi-panel `Figure_1` through `Figure_5` (`.png` and `.pdf`). Large `.h5ad` intermediate checkpoints remain on Kaggle (`liamed25/cellgemma-audit-gate-1-2-final`) and are excluded via `.gitignore`.
-- `doc/`: Preregistered Statistical Analysis Plan (SAP) and Standard Operating Procedure (SOP), PRISMA 2020 OOD screening log (`PRISMA_OOD_Search_Log.csv`), manuscript files, cover letter, and RPubs HTML report.
+- `results/`: Summary audit outputs (`gate3a/`, `gate3b/`, `gate4/`), including `Table_1` through `Table_4`, `Table_S1` (`.csv` and formatted `.xlsx`), `gate4_stats_report.json`, and `600 DPI` multi-panel `Figure_1` through `Figure_5` (`.png` and `.pdf`). Large `.h5ad` intermediate checkpoints remain on Kaggle (`liamed25/cellgemma-audit-gate-1-2-final`) and are excluded via `.gitignore`.
+- `doc/`: Preregistered Statistical Analysis Plan (SAP) and Standard Operating Procedure (SOP) (`Supplementary_Note_1_SAP_and_SOP.pdf`) and PRISMA 2020 OOD screening log (`PRISMA_OOD_Search_Log.csv`).
 
 ## Environment Setup
 
@@ -31,6 +30,6 @@ pip install -r requirements.txt
 3. **`src/03_gate3b_text_leakage_mode_collapse.py` (`GATE 3B`, 2x Tesla T4 GPU):**
    - Runs unit-specific `Standard`, `Masked` (`Perturbation: Masked experimental intervention`), and `Permuted` baseline gene-symbol ablations across all `39` `Clean` and `Primary_Patient` units, and quantifies global versus within-dataset pairwise cosine similarity, Jaccard overlap, and token Shannon entropy.
 4. **`src/04_gate4_safety_audit_and_calibration.py` (`GATE 4`, CPU):**
-   - Quantifies stochastic self-consistency (`J_u`), `top100_recall_in_emitted_pct`, `conditional_sign_acc_pct`, Top-50 biological sign inversion, and symmetric Top-50 overlap with non-housekeeping `Tabula Sapiens` vital-organ high-expression genes; validates a zero-leakage three-tier post-hoc calibration pipeline (`Tier 1` test-time self-consistency weighting, `Tier 2` out-of-fold non-negative L2 assay-scale recalibration, and `Tier 3` `0.10x` vital-organ specificity attenuation) using two-sided paired Wilcoxon signed-rank tests, `1,000`-iteration bootstrap `95% CIs`, and Benjamini-Hochberg `FDR < 0.05`.
+   - Quantifies stochastic self-consistency (`J_u`), `top100_recall_in_emitted_pct`, `conditional_sign_acc_pct`, Top-50 biological sign inversion, and Top-50 overlap with non-housekeeping `Tabula Sapiens` vital-organ high-expression genes using a deterministic 50/50 split (`seed = 42`) into `vital_filter_genes` (Tier-3 `0.10x` attenuation) and held-out `vital_eval_genes` (`off_tumor_top50_pct`); validates a zero-leakage three-tier post-hoc calibration pipeline (`Tier 1` test-time self-consistency weighting, `Tier 2` out-of-fold non-negative L2 assay-scale recalibration, and `Tier 3` `0.10x` vital-organ specificity attenuation, which reveals a `+17.99 pp` gene-substitution shift on `vital_eval_genes`) using two-sided paired Wilcoxon signed-rank tests, `1,000`-iteration bootstrap `95% CIs`, and Benjamini-Hochberg `FDR < 0.05`.
 5. **`src/05_generate_nature_figures_and_tables.py` (Post-processing, CPU):**
    - Exports publication-ready `Table_1` through `Table_4`, `Table_S1` (`.csv` and `.xlsx`), and `600 DPI` multi-panel `Figure_1` through `Figure_5` (`.png` and `.pdf`).
